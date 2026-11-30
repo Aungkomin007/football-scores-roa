@@ -336,13 +336,13 @@
     <script>
       "use strict";
       /* =========================================================
-         Data snapshot — collected 29 Nov 2026, Yangon time
+         Data snapshot — collected 30 Nov 2026, Yangon time
          Sources are listed in the footer of the page.
          Kickoff times are stored as ISO strings; the page renders
          them in Yangon time (Asia/Yangon).
          hs/as = home/away score; null = not played yet.
          ========================================================= */
-      var AS_OF_ISO = "2026-11-29T07:07:00+06:30";
+      var AS_OF_ISO = "2026-11-30T07:07:00+06:30";
 
       var LEAGUES = [
         {
@@ -361,39 +361,47 @@
             { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Yangon United", away: "Myawady", hs: 3, as: 0 },
             { ko: "2026-11-28T15:30:00+06:30", home: "Shan United", away: "Sagaing United", hs: 4, as: 0, venue: "Taunggyi" },
             { ko: "2026-11-28T15:30:00+06:30", home: "Ayeyawady United", away: "Yangon City", hs: 0, as: 5 },
-            { ko: "2026-11-29T15:30:00+06:30", home: "Hantharwady United", away: "Myawady", hs: null, as: null, venue: "Bago" },
-            { ko: "2026-11-29T15:30:00+06:30", home: "I.S.P.E", away: "Chinland", hs: null, as: null, venue: "Yangon" },
-            { ko: "2026-11-29T16:00:00+06:30", home: "Dagon Star United", away: "Yangon United", hs: null, as: null, venue: "Yangon" },
+            { ko: "2026-11-29T15:30:00+06:30", home: "Hantharwady United", away: "Myawady", hs: 2, as: 1, venue: "Bago" },
+            { ko: "2026-11-29T15:30:00+06:30", home: "I.S.P.E", away: "Chinland", hs: 2, as: 1, venue: "Yangon" },
+            { ko: "2026-11-29T16:00:00+06:30", home: "Dagon Star United", away: "Yangon United", hs: 0, as: 4, venue: "Yangon" },
             { ko: "2026-11-30T15:30:00+06:30", home: "Thitsar Arman", away: "Yadanarbon", hs: null, as: null, venue: "Yangon" },
             { ko: "2026-12-03T15:30:00+06:30", home: "I.S.P.E", away: "Shan United", hs: null, as: null },
             { ko: "2026-12-05T15:30:00+06:30", home: "Myawady", away: "Ayeyawady United", hs: null, as: null },
-            { ko: "2026-12-05T16:00:00+06:30", home: "Sagaing United", away: "Hantharwady United", hs: null, as: null }
+            { ko: "2026-12-05T16:00:00+06:30", home: "Sagaing United", away: "Hantharwady United", hs: null, as: null },
+            { ko: "2026-12-06T15:30:00+06:30", home: "Yangon United", away: "Thitsar Arman", hs: null, as: null },
+            { ko: "2026-12-06T16:00:00+06:30", home: "Yadanarbon", away: "Shan United", hs: null, as: null },
+            { ko: "2026-12-07T15:30:00+06:30", home: "Yangon City", away: "I.S.P.E", hs: null, as: null },
+            { ko: "2026-12-07T15:30:00+06:30", home: "Dagon Star United", away: "Chinland", hs: null, as: null }
           ],
           table: [
             ["Yangon City", 8, 6, 2, 0, 19, 6, 20],
+            ["Yangon United", 7, 6, 0, 1, 23, 7, 18],
             ["Shan United", 6, 5, 1, 0, 17, 5, 16],
-            ["Dagon Star United", 7, 5, 1, 1, 17, 6, 16],
-            ["Yangon United", 6, 5, 0, 1, 19, 7, 15],
+            ["Dagon Star United", 8, 5, 1, 2, 17, 10, 16],
             ["Yadanarbon", 7, 3, 1, 3, 11, 8, 10],
+            ["I.S.P.E", 7, 3, 1, 3, 15, 16, 10],
+            ["Hantharwady United", 7, 3, 1, 3, 6, 9, 10],
             ["Sagaing United", 8, 3, 1, 4, 12, 18, 10],
-            ["I.S.P.E", 6, 2, 1, 3, 13, 15, 7],
-            ["Hantharwady United", 6, 2, 1, 3, 4, 8, 7],
             ["Ayeyawady United", 7, 2, 0, 5, 8, 25, 6],
             ["Thitsar Arman", 7, 1, 2, 4, 13, 15, 5],
-            ["Chinland", 7, 1, 1, 5, 11, 15, 4],
-            ["Myawady", 7, 0, 1, 6, 5, 21, 1]
+            ["Chinland", 8, 1, 1, 6, 12, 17, 4],
+            ["Myawady", 8, 0, 1, 7, 6, 23, 1]
           ],
+          scorersNote: "ဂိုးသွင်းသူစာရင်း — ၂၃ နိုဝင်ဘာ ၂၀၂၆ အထိ (as of 23 November 2026)",
           scorers: [
-            ["Than Paing", "Yangon United", 5],
+            ["Thiha Zaw", "Dagon Star United", 6],
             ["Anane Philips", "Chinland", 4],
-            ["M. Top", "Ayeyawady United", 4],
-            ["Maung Maung Lwin", "Yangon United", 3],
-            ["N. W. Tun", "Thitsar Arman", 3],
-            ["Aung Shine Wanna", "Thitsar Arman", 3],
-            ["Aung Ye Yint", "Shan United", 3],
+            ["Than Paing", "Yangon United", 4],
+            ["Yar Zar Aung", "Sagaing United", 4],
+            ["Edson Junior", "Shan United", 4],
             ["Patrick", "Dagon Star United", 3],
-            ["Thiha Zaw", "Dagon Star United", 3],
-            ["Win Khaing Ye", "I.S.P.E", 3]
+            ["Yan Kyaw Htwe", "Dagon Star United", 3],
+            ["Khaing Ye Win", "I.S.P.E", 3],
+            ["Saw Myo Zaw", "Thitsar Arman", 3],
+            ["Shine Wunna Aung", "Thitsar Arman", 3],
+            ["Vitinho", "Yadanarbon", 3],
+            ["Win Naing Tun", "Yangon City", 3],
+            ["Maung Maung Lwin", "Yangon United", 3]
           ]
         },
         {
@@ -407,12 +415,12 @@
             { ko: "2026-11-28T21:30:00+06:30", home: "Leeds United", away: "Coventry City", hs: 3, as: 0 },
             { ko: "2026-11-28T21:30:00+06:30", home: "Manchester United", away: "Brentford", hs: 0, as: 4 },
             { ko: "2026-11-29T00:00:00+06:30", home: "Ipswich Town", away: "Aston Villa", hs: 2, as: 2 },
-            { ko: "2026-11-29T18:30:00+06:30", home: "Everton", away: "Liverpool", hs: null, as: null },
-            { ko: "2026-11-29T20:35:00+06:30", home: "Crystal Palace", away: "Hull City", hs: null, as: null },
-            { ko: "2026-11-29T20:35:00+06:30", home: "Fulham", away: "Bournemouth", hs: null, as: null },
-            { ko: "2026-11-29T20:35:00+06:30", home: "Sunderland", away: "Tottenham Hotspur", hs: null, as: null },
-            { ko: "2026-11-29T20:35:00+06:30", home: "Brighton & Hove Albion", away: "Newcastle United", hs: null, as: null },
-            { ko: "2026-11-29T23:00:00+06:30", home: "Arsenal", away: "Manchester City", hs: null, as: null },
+            { ko: "2026-11-29T18:30:00+06:30", home: "Everton", away: "Liverpool", hs: 1, as: 1 },
+            { ko: "2026-11-29T20:35:00+06:30", home: "Crystal Palace", away: "Hull City", hs: 2, as: 3 },
+            { ko: "2026-11-29T20:35:00+06:30", home: "Fulham", away: "Bournemouth", hs: 1, as: 2 },
+            { ko: "2026-11-29T20:35:00+06:30", home: "Sunderland", away: "Tottenham Hotspur", hs: 0, as: 2 },
+            { ko: "2026-11-29T20:35:00+06:30", home: "Brighton & Hove Albion", away: "Newcastle United", hs: 0, as: 1 },
+            { ko: "2026-11-29T23:00:00+06:30", home: "Arsenal", away: "Manchester City", hs: 2, as: 2 },
             { ko: "2026-12-02T02:30:00+06:30", home: "Coventry City", away: "Ipswich Town", hs: null, as: null },
             { ko: "2026-12-03T02:00:00+06:30", home: "Chelsea", away: "Crystal Palace", hs: null, as: null },
             { ko: "2026-12-03T02:00:00+06:30", home: "Hull City", away: "Nottingham Forest", hs: null, as: null },
@@ -425,36 +433,39 @@
             { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: null, as: null }
           ],
           table: [
-            ["Arsenal", 11, 9, 1, 1, 17, 7, 28],
-            ["Brighton & Hove Albion", 11, 7, 1, 3, 26, 9, 22],
-            ["Manchester City", 11, 7, 1, 3, 22, 14, 22],
-            ["Liverpool", 11, 6, 3, 2, 18, 10, 21],
+            ["Arsenal", 12, 9, 2, 1, 19, 9, 29],
+            ["Manchester City", 12, 7, 2, 3, 24, 16, 23],
+            ["Brighton & Hove Albion", 12, 7, 1, 4, 26, 10, 22],
+            ["Liverpool", 12, 6, 4, 2, 19, 11, 22],
+            ["Bournemouth", 12, 6, 3, 3, 20, 15, 21],
             ["Brentford", 12, 5, 5, 2, 24, 11, 20],
             ["Leeds United", 12, 5, 5, 2, 17, 9, 20],
-            ["Bournemouth", 11, 5, 3, 3, 18, 14, 18],
+            ["Tottenham Hotspur", 12, 5, 3, 4, 14, 11, 18],
+            ["Hull City", 12, 4, 5, 3, 16, 13, 17],
+            ["Everton", 12, 4, 5, 3, 13, 15, 17],
             ["Chelsea", 12, 5, 1, 6, 22, 23, 16],
-            ["Everton", 11, 4, 4, 3, 12, 14, 16],
-            ["Tottenham Hotspur", 11, 4, 3, 4, 12, 11, 15],
+            ["Newcastle United", 12, 4, 4, 4, 16, 18, 16],
             ["Aston Villa", 12, 3, 6, 3, 16, 19, 15],
-            ["Hull City", 11, 3, 5, 3, 13, 11, 14],
-            ["Newcastle United", 11, 3, 4, 4, 15, 18, 13],
             ["Nottingham Forest", 12, 3, 3, 6, 12, 17, 12],
             ["Ipswich Town", 12, 3, 3, 6, 17, 24, 12],
             ["Coventry City", 12, 4, 0, 8, 13, 24, 12],
-            ["Fulham", 11, 2, 5, 4, 11, 13, 11],
-            ["Sunderland", 11, 2, 3, 6, 8, 17, 9],
+            ["Fulham", 12, 2, 5, 5, 12, 15, 11],
+            ["Sunderland", 12, 2, 3, 7, 8, 19, 9],
             ["Manchester United", 12, 1, 5, 6, 14, 27, 8],
-            ["Crystal Palace", 11, 2, 1, 8, 12, 27, 7]
+            ["Crystal Palace", 12, 2, 1, 9, 14, 30, 7]
           ],
           scorers: [
-            ["Erling Haaland", "Manchester City", 9],
+            ["Erling Haaland", "Manchester City", 10],
             ["Alexander Isak", "Liverpool", 7],
-            ["Evanilson", "Bournemouth", 6],
-            ["Nicolas Jackson", "Aston Villa", 6],
             ["Thierno Barry", "Everton", 6],
+            ["Nicolas Jackson", "Aston Villa", 6],
             ["Dominic Calvert-Lewin", "Leeds United", 6],
+            ["Marcus Tavernier", "Bournemouth", 6],
+            ["Evanilson", "Bournemouth", 6],
             ["João Pedro", "Chelsea", 5],
-            ["Marcus Tavernier", "Bournemouth", 5]
+            ["Morgan Rogers", "Chelsea", 5],
+            ["Rayan Cherki", "Manchester City", 5],
+            ["Oliver McBurnie", "Hull City", 5]
           ]
         },
         {
@@ -479,53 +490,61 @@
             { ko: "2026-11-28T21:45:00+06:30", home: "Málaga", away: "Athletic Club", hs: 3, as: 4 },
             { ko: "2026-11-29T00:00:00+06:30", home: "Elche", away: "Atlético Madrid", hs: 2, as: 3 },
             { ko: "2026-11-29T02:30:00+06:30", home: "Real Madrid", away: "Alavés", hs: 1, as: 2 },
-            { ko: "2026-11-29T19:30:00+06:30", home: "Valencia", away: "Osasuna", hs: null, as: null },
-            { ko: "2026-11-29T21:45:00+06:30", home: "Deportivo La Coruña", away: "Barcelona", hs: null, as: null },
-            { ko: "2026-11-30T00:00:00+06:30", home: "Celta Vigo", away: "Villarreal", hs: null, as: null },
-            { ko: "2026-11-30T02:30:00+06:30", home: "Real Sociedad", away: "Sevilla", hs: null, as: null },
+            { ko: "2026-11-29T19:30:00+06:30", home: "Valencia", away: "Osasuna", hs: 1, as: 1 },
+            { ko: "2026-11-29T21:45:00+06:30", home: "Deportivo La Coruña", away: "Barcelona", hs: 1, as: 5 },
+            { ko: "2026-11-30T00:00:00+06:30", home: "Celta Vigo", away: "Villarreal", hs: 1, as: 2 },
+            { ko: "2026-11-30T02:30:00+06:30", home: "Real Sociedad", away: "Sevilla", hs: 2, as: 4 },
             { ko: "2026-12-01T02:30:00+06:30", home: "Espanyol", away: "Getafe", hs: null, as: null },
-            { ko: "2026-12-05T02:30:00+06:30", home: "Alavés", away: "Espanyol", hs: null, as: null },
-            { ko: "2026-12-05T19:30:00+06:30", home: "Racing Santander", away: "Deportivo La Coruña", hs: null, as: null },
-            { ko: "2026-12-05T21:45:00+06:30", home: "Rayo Vallecano", away: "Levante", hs: null, as: null },
-            { ko: "2026-12-06T00:00:00+06:30", home: "Villarreal", away: "Real Sociedad", hs: null, as: null },
-            { ko: "2026-12-06T02:30:00+06:30", home: "Barcelona", away: "Celta Vigo", hs: null, as: null },
-            { ko: "2026-12-06T19:30:00+06:30", home: "Osasuna", away: "Elche", hs: null, as: null },
-            { ko: "2026-12-06T21:45:00+06:30", home: "Athletic Club", away: "Real Madrid", hs: null, as: null },
-            { ko: "2026-12-07T00:00:00+06:30", home: "Getafe", away: "Valencia", hs: null, as: null },
-            { ko: "2026-12-07T02:30:00+06:30", home: "Atlético Madrid", away: "Real Betis", hs: null, as: null },
-            { ko: "2026-12-08T02:30:00+06:30", home: "Sevilla", away: "Málaga", hs: null, as: null }
+            { ko: "2026-12-02T23:30:00+06:30", home: "Real Sociedad", away: "Real Madrid", hs: null, as: null },
+            { ko: "2026-12-03T02:00:00+06:30", home: "Barcelona", away: "Atlético Madrid", hs: null, as: null },
+            { ko: "2026-12-05T01:30:00+06:30", home: "Alavés", away: "Espanyol", hs: null, as: null },
+            { ko: "2026-12-05T18:30:00+06:30", home: "Racing Santander", away: "Deportivo La Coruña", hs: null, as: null },
+            { ko: "2026-12-05T20:45:00+06:30", home: "Rayo Vallecano", away: "Levante", hs: null, as: null },
+            { ko: "2026-12-05T23:00:00+06:30", home: "Villarreal", away: "Real Sociedad", hs: null, as: null },
+            { ko: "2026-12-06T01:30:00+06:30", home: "Barcelona", away: "Celta Vigo", hs: null, as: null },
+            { ko: "2026-12-06T18:30:00+06:30", home: "Osasuna", away: "Elche", hs: null, as: null },
+            { ko: "2026-12-06T20:45:00+06:30", home: "Athletic Club", away: "Real Madrid", hs: null, as: null },
+            { ko: "2026-12-06T23:00:00+06:30", home: "Getafe", away: "Valencia", hs: null, as: null },
+            { ko: "2026-12-07T01:30:00+06:30", home: "Atlético Madrid", away: "Real Betis", hs: null, as: null },
+            { ko: "2026-12-08T01:30:00+06:30", home: "Sevilla", away: "Málaga", hs: null, as: null }
           ],
           table: [
-            ["Barcelona", 13, 12, 0, 1, 51, 15, 36],
+            ["Barcelona", 14, 13, 0, 1, 56, 16, 39],
             ["Atlético Madrid", 14, 11, 1, 2, 29, 12, 34],
             ["Real Madrid", 14, 11, 0, 3, 34, 13, 33],
             ["Real Betis", 14, 8, 3, 3, 21, 17, 27],
-            ["Real Sociedad", 13, 7, 1, 5, 23, 23, 22],
+            ["Sevilla", 14, 6, 4, 4, 22, 22, 22],
+            ["Real Sociedad", 14, 7, 1, 6, 25, 27, 22],
             ["Racing Santander", 14, 6, 2, 6, 23, 33, 20],
             ["Athletic Club", 13, 5, 4, 4, 19, 15, 19],
             ["Alavés", 14, 5, 4, 5, 20, 19, 19],
-            ["Sevilla", 13, 5, 4, 4, 18, 20, 19],
-            ["Villarreal", 13, 4, 3, 6, 19, 18, 15],
+            ["Villarreal", 14, 5, 3, 6, 21, 19, 18],
+            ["Osasuna", 14, 4, 4, 6, 14, 24, 16],
             ["Espanyol", 13, 4, 3, 6, 14, 14, 15],
-            ["Deportivo La Coruña", 13, 3, 6, 4, 16, 17, 15],
+            ["Deportivo La Coruña", 14, 3, 6, 5, 17, 22, 15],
             ["Rayo Vallecano", 13, 4, 3, 6, 16, 22, 15],
-            ["Osasuna", 13, 4, 3, 6, 13, 23, 15],
-            ["Celta Vigo", 13, 2, 7, 4, 11, 12, 13],
+            ["Celta Vigo", 14, 2, 7, 5, 12, 14, 13],
+            ["Valencia", 14, 3, 4, 7, 10, 21, 13],
             ["Levante", 14, 2, 6, 6, 18, 25, 12],
-            ["Valencia", 13, 3, 3, 7, 9, 20, 12],
             ["Getafe", 13, 3, 3, 7, 8, 21, 12],
             ["Elche", 14, 2, 5, 7, 17, 24, 11],
             ["Málaga", 14, 0, 5, 9, 12, 28, 5]
           ],
           scorers: [
-            ["Raphinha", "Barcelona", 15],
+            ["Raphinha", "Barcelona", 18],
             ["Kylian Mbappé", "Real Madrid", 14],
             ["Yassir Zabiri", "Racing Santander", 12],
-            ["Lamine Yamal", "Barcelona", 10],
+            ["Lamine Yamal", "Barcelona", 11],
             ["Ante Budimir", "Osasuna", 9],
             ["Fermín López", "Barcelona", 8],
+            ["Adrián Niño", "Málaga", 7],
             ["Roberto Fernández", "Espanyol", 7],
-            ["Sergio Camello", "Rayo Vallecano", 7]
+            ["Sergio Camello", "Rayo Vallecano", 7],
+            ["Álex Baena", "Atlético Madrid", 6],
+            ["Pierre-Emerick Aubameyang", "Deportivo La Coruña", 6],
+            ["Alejandro Grimaldo", "Atlético Madrid", 6],
+            ["Lucas Boyé", "Alavés", 6],
+            ["Fer Niño", "Elche", 6]
           ]
         },
         {
@@ -539,10 +558,10 @@
             { ko: "2026-11-28T20:30:00+06:30", home: "Frosinone", away: "Parma", hs: 3, as: 0 },
             { ko: "2026-11-28T23:30:00+06:30", home: "Torino", away: "Lazio", hs: 1, as: 2 },
             { ko: "2026-11-29T02:15:00+06:30", home: "Inter", away: "Genoa", hs: 4, as: 0 },
-            { ko: "2026-11-29T18:00:00+06:30", home: "Udinese", away: "Fiorentina", hs: null, as: null },
-            { ko: "2026-11-29T20:30:00+06:30", home: "Sassuolo", away: "Napoli", hs: null, as: null },
-            { ko: "2026-11-29T23:30:00+06:30", home: "AS Roma", away: "Monza", hs: null, as: null },
-            { ko: "2026-11-30T02:15:00+06:30", home: "Como", away: "Juventus", hs: null, as: null },
+            { ko: "2026-11-29T18:00:00+06:30", home: "Udinese", away: "Fiorentina", hs: 1, as: 0 },
+            { ko: "2026-11-29T20:30:00+06:30", home: "Sassuolo", away: "Napoli", hs: 0, as: 0 },
+            { ko: "2026-11-29T23:30:00+06:30", home: "AS Roma", away: "Monza", hs: 4, as: 0 },
+            { ko: "2026-11-30T02:15:00+06:30", home: "Como", away: "Juventus", hs: 3, as: 0 },
             { ko: "2026-12-01T00:00:00+06:30", home: "Lecce", away: "Atalanta", hs: null, as: null },
             { ko: "2026-12-01T02:15:00+06:30", home: "Cagliari", away: "AC Milan", hs: null, as: null },
             { ko: "2026-12-05T02:15:00+06:30", home: "Bologna", away: "AS Roma", hs: null, as: null },
@@ -558,31 +577,32 @@
           ],
           table: [
             ["Lazio", 13, 11, 2, 0, 30, 10, 35],
+            ["AS Roma", 13, 10, 3, 0, 40, 11, 33],
             ["Inter", 13, 10, 2, 1, 36, 17, 32],
-            ["AS Roma", 12, 9, 3, 0, 36, 11, 30],
+            ["Como", 13, 9, 2, 2, 23, 10, 29],
             ["AC Milan", 12, 8, 3, 1, 28, 14, 27],
-            ["Como", 12, 8, 2, 2, 20, 10, 26],
             ["Frosinone", 13, 7, 2, 4, 28, 20, 23],
-            ["Juventus", 12, 6, 3, 3, 19, 12, 21],
+            ["Juventus", 13, 6, 3, 4, 19, 15, 21],
+            ["Napoli", 13, 5, 4, 4, 19, 14, 19],
             ["Bologna", 13, 5, 4, 4, 17, 15, 19],
-            ["Napoli", 12, 5, 3, 4, 19, 14, 18],
             ["Genoa", 13, 5, 1, 7, 13, 20, 16],
             ["Cagliari", 12, 5, 1, 6, 10, 17, 16],
             ["Atalanta", 12, 4, 3, 5, 21, 24, 15],
             ["Torino", 13, 4, 2, 7, 16, 20, 14],
-            ["Monza", 12, 3, 1, 8, 20, 25, 10],
+            ["Monza", 13, 3, 1, 9, 20, 29, 10],
             ["Lecce", 12, 3, 1, 8, 12, 25, 10],
-            ["Fiorentina", 12, 2, 3, 7, 17, 28, 9],
+            ["Fiorentina", 13, 2, 3, 8, 17, 29, 9],
+            ["Udinese", 13, 2, 3, 8, 14, 26, 9],
+            ["Sassuolo", 13, 2, 3, 8, 16, 31, 9],
             ["Parma", 13, 2, 2, 9, 10, 25, 8],
-            ["Sassuolo", 12, 2, 2, 8, 16, 31, 8],
-            ["Venezia", 13, 2, 1, 10, 8, 25, 7],
-            ["Udinese", 12, 1, 3, 8, 13, 26, 6]
+            ["Venezia", 13, 2, 1, 10, 8, 25, 7]
           ],
           scorers: [
-            ["Donyell Malen", "AS Roma", 12],
+            ["Donyell Malen", "AS Roma", 13],
             ["Gustavo Varela", "Monza", 11],
             ["Antonio Raimondo", "Frosinone", 8],
             ["Marcus Thuram", "Inter", 8],
+            ["Anastasios Douvikas", "Como", 7],
             ["Nikola Krstović", "Atalanta", 7],
             ["Alphadjo Cisse", "AC Milan", 6],
             ["Francesco Pio Esposito", "Inter", 6],
@@ -858,7 +878,8 @@
         } else if (tab === "table") {
           html += '<div class="section-label">အမှတ်ပေးဇယား</div>' + tableHTML(league);
         } else {
-          html += '<div class="section-label">ဂိုးအများဆုံး သွင်းသူများ</div>' + scorersHTML(league);
+          html += '<div class="section-label">ဂိုးအများဆုံး သွင်းသူများ</div>' +
+            (league.scorersNote ? '<p class="empty-note" style="padding-bottom:2px;">' + esc(league.scorersNote) + '</p>' : "") + scorersHTML(league);
         }
         return html + '</section>';
       }
@@ -901,7 +922,7 @@
       }
       function renderHeader() {
         document.getElementById("headMeta").innerHTML =
-          enDateLabel(new Date().toISOString()) +
+          enDateLabel(AS_OF_ISO) +
           '<span class="dot">·</span>Last updated · ' + enTimeLabel(AS_OF_ISO) + ' (Yangon time)';
       }
       /* ---------- day strip & league chips ---------- */
