@@ -336,13 +336,13 @@
     <script>
       "use strict";
       /* =========================================================
-         Data snapshot — collected 30 Nov 2026, Yangon time
+         Data snapshot — collected 1 Dec 2026, Yangon time
          Sources are listed in the footer of the page.
          Kickoff times are stored as ISO strings; the page renders
          them in Yangon time (Asia/Yangon).
          hs/as = home/away score; null = not played yet.
          ========================================================= */
-      var AS_OF_ISO = "2026-11-30T07:07:00+06:30";
+      var AS_OF_ISO = "2026-12-01T07:07:00+06:30";
 
       var LEAGUES = [
         {
@@ -352,56 +352,54 @@
           code: "MNL",
           zones: { top: 0, playoff: 0, bottom: 2 },
           matches: [
-            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Sagaing United", away: "Myawady", hs: 2, as: 1 },
-            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Yangon United", away: "I.S.P.E", hs: 4, as: 3 },
+            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Mahar Sagaing United", away: "Myawady FC", hs: 2, as: 1 },
+            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Yangon United", away: "ISPE FC", hs: 4, as: 3 },
             { ko: "2026-11-22T12:00:00+06:30", noTime: true, home: "Dagon Star United", away: "Yadanarbon", hs: 3, as: 1 },
-            { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Chinland", away: "Ayeyawady United", hs: 2, as: 3 },
-            { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Yangon City", away: "Hantharwady United", hs: 2, as: 0 },
-            { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Shan United", away: "Thitsar Arman", hs: 4, as: 3 },
-            { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Yangon United", away: "Myawady", hs: 3, as: 0 },
-            { ko: "2026-11-28T15:30:00+06:30", home: "Shan United", away: "Sagaing United", hs: 4, as: 0, venue: "Taunggyi" },
-            { ko: "2026-11-28T15:30:00+06:30", home: "Ayeyawady United", away: "Yangon City", hs: 0, as: 5 },
-            { ko: "2026-11-29T15:30:00+06:30", home: "Hantharwady United", away: "Myawady", hs: 2, as: 1, venue: "Bago" },
-            { ko: "2026-11-29T15:30:00+06:30", home: "I.S.P.E", away: "Chinland", hs: 2, as: 1, venue: "Yangon" },
+            { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Chinland FC", away: "Ayeyawady United", hs: 2, as: 3 },
+            { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Yangon Royals", away: "Hantharwady United", hs: 2, as: 0 },
+            { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Shan United", away: "Thitsar Arman FC", hs: 4, as: 3 },
+            { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Yangon United", away: "Myawady FC", hs: 3, as: 0 },
+            { ko: "2026-11-28T15:30:00+06:30", home: "Shan United", away: "Mahar Sagaing United", hs: 4, as: 0, venue: "Taunggyi" },
+            { ko: "2026-11-28T15:30:00+06:30", home: "Ayeyawady United", away: "Yangon Royals", hs: 0, as: 5 },
+            { ko: "2026-11-29T15:30:00+06:30", home: "Hantharwady United", away: "Myawady FC", hs: 2, as: 1, venue: "Bago" },
+            { ko: "2026-11-29T15:30:00+06:30", home: "ISPE FC", away: "Chinland FC", hs: 2, as: 1, venue: "Yangon" },
             { ko: "2026-11-29T16:00:00+06:30", home: "Dagon Star United", away: "Yangon United", hs: 0, as: 4, venue: "Yangon" },
-            { ko: "2026-11-30T15:30:00+06:30", home: "Thitsar Arman", away: "Yadanarbon", hs: null, as: null, venue: "Yangon" },
-            { ko: "2026-12-03T15:30:00+06:30", home: "I.S.P.E", away: "Shan United", hs: null, as: null },
-            { ko: "2026-12-05T15:30:00+06:30", home: "Myawady", away: "Ayeyawady United", hs: null, as: null },
-            { ko: "2026-12-05T16:00:00+06:30", home: "Sagaing United", away: "Hantharwady United", hs: null, as: null },
-            { ko: "2026-12-06T15:30:00+06:30", home: "Yangon United", away: "Thitsar Arman", hs: null, as: null },
-            { ko: "2026-12-06T16:00:00+06:30", home: "Yadanarbon", away: "Shan United", hs: null, as: null },
-            { ko: "2026-12-07T15:30:00+06:30", home: "Yangon City", away: "I.S.P.E", hs: null, as: null },
-            { ko: "2026-12-07T15:30:00+06:30", home: "Dagon Star United", away: "Chinland", hs: null, as: null }
+            { ko: "2026-11-30T15:30:00+06:30", home: "Thitsar Arman FC", away: "Yadanarbon", hs: 2, as: 4, venue: "Yangon" },
+            { ko: "2026-12-03T15:30:00+06:30", home: "ISPE FC", away: "Shan United", hs: null, as: null },
+            { ko: "2026-12-05T15:30:00+06:30", home: "Myawady FC", away: "Ayeyawady United", hs: null, as: null },
+            { ko: "2026-12-05T16:00:00+06:30", home: "Mahar Sagaing United", away: "Hantharwady United", hs: null, as: null },
+            { ko: "2026-12-06T15:30:00+06:30", home: "Yangon United", away: "Thitsar Arman FC", hs: null, as: null },
+            { ko: "2026-12-07T15:30:00+06:30", home: "Yangon Royals", away: "ISPE FC", hs: null, as: null },
+            { ko: "2026-12-07T15:30:00+06:30", home: "Dagon Star United", away: "Chinland FC", hs: null, as: null }
           ],
           table: [
-            ["Yangon City", 8, 6, 2, 0, 19, 6, 20],
+            ["Yangon Royals", 8, 6, 2, 0, 19, 6, 20],
             ["Yangon United", 7, 6, 0, 1, 23, 7, 18],
             ["Shan United", 6, 5, 1, 0, 17, 5, 16],
             ["Dagon Star United", 8, 5, 1, 2, 17, 10, 16],
-            ["Yadanarbon", 7, 3, 1, 3, 11, 8, 10],
-            ["I.S.P.E", 7, 3, 1, 3, 15, 16, 10],
+            ["Yadanarbon", 8, 4, 1, 3, 15, 10, 13],
+            ["ISPE FC", 7, 3, 1, 3, 15, 16, 10],
             ["Hantharwady United", 7, 3, 1, 3, 6, 9, 10],
-            ["Sagaing United", 8, 3, 1, 4, 12, 18, 10],
-            ["Ayeyawady United", 7, 2, 0, 5, 8, 25, 6],
-            ["Thitsar Arman", 7, 1, 2, 4, 13, 15, 5],
-            ["Chinland", 8, 1, 1, 6, 12, 17, 4],
-            ["Myawady", 8, 0, 1, 7, 6, 23, 1]
+            ["Mahar Sagaing United", 8, 3, 1, 4, 12, 18, 10],
+            ["Ayeyawady United", 8, 2, 0, 6, 8, 30, 6],
+            ["Thitsar Arman FC", 8, 1, 2, 5, 15, 19, 5],
+            ["Chinland FC", 8, 1, 1, 6, 12, 17, 4],
+            ["Myawady FC", 8, 0, 1, 7, 6, 23, 1]
           ],
-          scorersNote: "ဂိုးသွင်းသူစာရင်း — ၂၃ နိုဝင်ဘာ ၂၀၂၆ အထိ (as of 23 November 2026)",
           scorers: [
             ["Thiha Zaw", "Dagon Star United", 6],
-            ["Anane Philips", "Chinland", 4],
-            ["Than Paing", "Yangon United", 4],
-            ["Yar Zar Aung", "Sagaing United", 4],
+            ["Anane Philips", "Chinland FC", 5],
+            ["Yar Zar Aung", "Mahar Sagaing United", 4],
             ["Edson Junior", "Shan United", 4],
+            ["Shine Wunna Aung", "Thitsar Arman FC", 4],
+            ["Than Paing", "Yangon United", 4],
+            ["Maung Maung Lwin", "Yangon United", 4],
             ["Patrick", "Dagon Star United", 3],
             ["Yan Kyaw Htwe", "Dagon Star United", 3],
-            ["Khaing Ye Win", "I.S.P.E", 3],
-            ["Saw Myo Zaw", "Thitsar Arman", 3],
-            ["Shine Wunna Aung", "Thitsar Arman", 3],
+            ["Khaing Ye Win", "ISPE FC", 3],
+            ["Saw Myo Zaw", "Thitsar Arman FC", 3],
             ["Vitinho", "Yadanarbon", 3],
-            ["Win Naing Tun", "Yangon City", 3],
-            ["Maung Maung Lwin", "Yangon United", 3]
+            ["Win Naing Tun", "Yangon Royals", 3]
           ]
         },
         {
@@ -429,7 +427,7 @@
             { ko: "2026-12-03T02:45:00+06:30", home: "Aston Villa", away: "Everton", hs: null, as: null },
             { ko: "2026-12-03T02:45:00+06:30", home: "Bournemouth", away: "Brighton & Hove Albion", hs: null, as: null },
             { ko: "2026-12-03T02:45:00+06:30", home: "Brentford", away: "Arsenal", hs: null, as: null },
-            { ko: "2026-12-03T02:45:00+06:30", home: "Newcastle United", away: "Manchester United", hs: null, as: null },
+            { ko: "2026-12-03T02:00:00+06:30", home: "Newcastle United", away: "Manchester United", hs: null, as: null },
             { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: null, as: null }
           ],
           table: [
@@ -457,11 +455,11 @@
           scorers: [
             ["Erling Haaland", "Manchester City", 10],
             ["Alexander Isak", "Liverpool", 7],
-            ["Thierno Barry", "Everton", 6],
-            ["Nicolas Jackson", "Aston Villa", 6],
-            ["Dominic Calvert-Lewin", "Leeds United", 6],
-            ["Marcus Tavernier", "Bournemouth", 6],
             ["Evanilson", "Bournemouth", 6],
+            ["Marcus Tavernier", "Bournemouth", 6],
+            ["Nicolas Jackson", "Aston Villa", 6],
+            ["Thierno Barry", "Everton", 6],
+            ["Dominic Calvert-Lewin", "Leeds United", 6],
             ["João Pedro", "Chelsea", 5],
             ["Morgan Rogers", "Chelsea", 5],
             ["Rayan Cherki", "Manchester City", 5],
@@ -494,19 +492,19 @@
             { ko: "2026-11-29T21:45:00+06:30", home: "Deportivo La Coruña", away: "Barcelona", hs: 1, as: 5 },
             { ko: "2026-11-30T00:00:00+06:30", home: "Celta Vigo", away: "Villarreal", hs: 1, as: 2 },
             { ko: "2026-11-30T02:30:00+06:30", home: "Real Sociedad", away: "Sevilla", hs: 2, as: 4 },
-            { ko: "2026-12-01T02:30:00+06:30", home: "Espanyol", away: "Getafe", hs: null, as: null },
-            { ko: "2026-12-02T23:30:00+06:30", home: "Real Sociedad", away: "Real Madrid", hs: null, as: null },
-            { ko: "2026-12-03T02:00:00+06:30", home: "Barcelona", away: "Atlético Madrid", hs: null, as: null },
-            { ko: "2026-12-05T01:30:00+06:30", home: "Alavés", away: "Espanyol", hs: null, as: null },
-            { ko: "2026-12-05T18:30:00+06:30", home: "Racing Santander", away: "Deportivo La Coruña", hs: null, as: null },
-            { ko: "2026-12-05T20:45:00+06:30", home: "Rayo Vallecano", away: "Levante", hs: null, as: null },
-            { ko: "2026-12-05T23:00:00+06:30", home: "Villarreal", away: "Real Sociedad", hs: null, as: null },
-            { ko: "2026-12-06T01:30:00+06:30", home: "Barcelona", away: "Celta Vigo", hs: null, as: null },
-            { ko: "2026-12-06T18:30:00+06:30", home: "Osasuna", away: "Elche", hs: null, as: null },
-            { ko: "2026-12-06T20:45:00+06:30", home: "Athletic Club", away: "Real Madrid", hs: null, as: null },
-            { ko: "2026-12-06T23:00:00+06:30", home: "Getafe", away: "Valencia", hs: null, as: null },
-            { ko: "2026-12-07T01:30:00+06:30", home: "Atlético Madrid", away: "Real Betis", hs: null, as: null },
-            { ko: "2026-12-08T01:30:00+06:30", home: "Sevilla", away: "Málaga", hs: null, as: null }
+            { ko: "2026-12-01T02:30:00+06:30", home: "Espanyol", away: "Getafe", hs: 0, as: 0 },
+            { ko: "2026-12-03T00:30:00+06:30", home: "Real Sociedad", away: "Real Madrid", hs: null, as: null },
+            { ko: "2026-12-03T03:00:00+06:30", home: "Barcelona", away: "Atlético Madrid", hs: null, as: null },
+            { ko: "2026-12-05T02:30:00+06:30", home: "Alavés", away: "Espanyol", hs: null, as: null },
+            { ko: "2026-12-05T19:30:00+06:30", home: "Racing Santander", away: "Deportivo La Coruña", hs: null, as: null },
+            { ko: "2026-12-05T21:45:00+06:30", home: "Rayo Vallecano", away: "Levante", hs: null, as: null },
+            { ko: "2026-12-06T00:00:00+06:30", home: "Villarreal", away: "Real Sociedad", hs: null, as: null },
+            { ko: "2026-12-06T02:30:00+06:30", home: "Barcelona", away: "Celta Vigo", hs: null, as: null },
+            { ko: "2026-12-06T19:30:00+06:30", home: "Osasuna", away: "Elche", hs: null, as: null },
+            { ko: "2026-12-06T21:45:00+06:30", home: "Athletic Club", away: "Real Madrid", hs: null, as: null },
+            { ko: "2026-12-07T00:00:00+06:30", home: "Getafe", away: "Valencia", hs: null, as: null },
+            { ko: "2026-12-07T02:30:00+06:30", home: "Atlético Madrid", away: "Real Betis", hs: null, as: null },
+            { ko: "2026-12-08T02:30:00+06:30", home: "Sevilla", away: "Málaga", hs: null, as: null }
           ],
           table: [
             ["Barcelona", 14, 13, 0, 1, 56, 16, 39],
@@ -519,14 +517,14 @@
             ["Athletic Club", 13, 5, 4, 4, 19, 15, 19],
             ["Alavés", 14, 5, 4, 5, 20, 19, 19],
             ["Villarreal", 14, 5, 3, 6, 21, 19, 18],
+            ["Espanyol", 14, 4, 4, 6, 14, 14, 16],
             ["Osasuna", 14, 4, 4, 6, 14, 24, 16],
-            ["Espanyol", 13, 4, 3, 6, 14, 14, 15],
             ["Deportivo La Coruña", 14, 3, 6, 5, 17, 22, 15],
             ["Rayo Vallecano", 13, 4, 3, 6, 16, 22, 15],
             ["Celta Vigo", 14, 2, 7, 5, 12, 14, 13],
             ["Valencia", 14, 3, 4, 7, 10, 21, 13],
+            ["Getafe", 14, 3, 4, 7, 8, 21, 13],
             ["Levante", 14, 2, 6, 6, 18, 25, 12],
-            ["Getafe", 13, 3, 3, 7, 8, 21, 12],
             ["Elche", 14, 2, 5, 7, 17, 24, 11],
             ["Málaga", 14, 0, 5, 9, 12, 28, 5]
           ],
@@ -562,8 +560,8 @@
             { ko: "2026-11-29T20:30:00+06:30", home: "Sassuolo", away: "Napoli", hs: 0, as: 0 },
             { ko: "2026-11-29T23:30:00+06:30", home: "AS Roma", away: "Monza", hs: 4, as: 0 },
             { ko: "2026-11-30T02:15:00+06:30", home: "Como", away: "Juventus", hs: 3, as: 0 },
-            { ko: "2026-12-01T00:00:00+06:30", home: "Lecce", away: "Atalanta", hs: null, as: null },
-            { ko: "2026-12-01T02:15:00+06:30", home: "Cagliari", away: "AC Milan", hs: null, as: null },
+            { ko: "2026-12-01T00:00:00+06:30", home: "Lecce", away: "Atalanta", hs: 1, as: 2 },
+            { ko: "2026-12-01T02:15:00+06:30", home: "Cagliari", away: "AC Milan", hs: 0, as: 1 },
             { ko: "2026-12-05T02:15:00+06:30", home: "Bologna", away: "AS Roma", hs: null, as: null },
             { ko: "2026-12-05T20:30:00+06:30", home: "Monza", away: "Como", hs: null, as: null },
             { ko: "2026-12-05T23:30:00+06:30", home: "Frosinone", away: "Inter", hs: null, as: null },
@@ -579,18 +577,18 @@
             ["Lazio", 13, 11, 2, 0, 30, 10, 35],
             ["AS Roma", 13, 10, 3, 0, 40, 11, 33],
             ["Inter", 13, 10, 2, 1, 36, 17, 32],
+            ["AC Milan", 13, 9, 3, 1, 29, 14, 30],
             ["Como", 13, 9, 2, 2, 23, 10, 29],
-            ["AC Milan", 12, 8, 3, 1, 28, 14, 27],
             ["Frosinone", 13, 7, 2, 4, 28, 20, 23],
             ["Juventus", 13, 6, 3, 4, 19, 15, 21],
             ["Napoli", 13, 5, 4, 4, 19, 14, 19],
             ["Bologna", 13, 5, 4, 4, 17, 15, 19],
+            ["Atalanta", 13, 5, 3, 5, 23, 25, 18],
             ["Genoa", 13, 5, 1, 7, 13, 20, 16],
-            ["Cagliari", 12, 5, 1, 6, 10, 17, 16],
-            ["Atalanta", 12, 4, 3, 5, 21, 24, 15],
+            ["Cagliari", 13, 5, 1, 7, 10, 18, 16],
             ["Torino", 13, 4, 2, 7, 16, 20, 14],
             ["Monza", 13, 3, 1, 9, 20, 29, 10],
-            ["Lecce", 12, 3, 1, 8, 12, 25, 10],
+            ["Lecce", 13, 3, 1, 9, 13, 27, 10],
             ["Fiorentina", 13, 2, 3, 8, 17, 29, 9],
             ["Udinese", 13, 2, 3, 8, 14, 26, 9],
             ["Sassuolo", 13, 2, 3, 8, 16, 31, 9],
@@ -600,10 +598,10 @@
           scorers: [
             ["Donyell Malen", "AS Roma", 13],
             ["Gustavo Varela", "Monza", 11],
-            ["Antonio Raimondo", "Frosinone", 8],
+            ["Nikola Krstović", "Atalanta", 8],
             ["Marcus Thuram", "Inter", 8],
+            ["Antonio Raimondo", "Frosinone", 8],
             ["Anastasios Douvikas", "Como", 7],
-            ["Nikola Krstović", "Atalanta", 7],
             ["Alphadjo Cisse", "AC Milan", 6],
             ["Francesco Pio Esposito", "Inter", 6],
             ["Milutin Osmajić", "Genoa", 6],
@@ -659,7 +657,7 @@
             ["Paris Saint-Germain", 5, 4, 1, 0, 22, 7, 13],
             ["Como", 5, 4, 0, 1, 20, 6, 12],
             ["Barcelona", 5, 4, 0, 1, 18, 7, 12],
-            ["Liverpool", 5, 4, 0, 1, 17, 10, 12],
+            ["Liverpool", 5, 4, 0, 1, 17, 7, 12],
             ["Real Betis", 5, 4, 0, 1, 10, 6, 12],
             ["Arsenal", 5, 3, 2, 0, 9, 4, 11],
             ["Manchester City", 5, 3, 1, 1, 14, 9, 10],
@@ -693,9 +691,9 @@
             ["Slovan Bratislava", 5, 0, 0, 5, 1, 19, 0]
           ],
           scorers: [
-            ["Tasos Douvikas", "Como", 6],
             ["Kylian Mbappé", "Real Madrid", 6],
             ["Luis Suárez", "Sporting CP", 6],
+            ["Tasos Douvikas", "Como", 6],
             ["Erling Haaland", "Manchester City", 5],
             ["Donyell Malen", "AS Roma", 5],
             ["Nicolò Tresoldi", "Club Brugge", 5],
@@ -722,10 +720,11 @@
         "Inter": "အင်တာ", "AC Milan": "အေစီမီလန် မီလန်", "Juventus": "ဂျူဗင်တပ်", "AS Roma": "ရိုးမား",
         "Napoli": "နာပိုလီ", "Lazio": "လာဇီယို", "Atalanta": "အတ္တလန်တာ",
         "Paris Saint-Germain": "PSG ပီအက်စ်ဂျီ ပါရီ", "Bayern München": "ဘေယန် မြူးနစ်", "Borussia Dortmund": "ဒေါ့မန်",
-        "Yangon United": "ရန်ကုန် ယူနိုက်တက်", "Shan United": "ရှမ်း ယူနိုက်တက်", "Yangon City": "ရန်ကုန် စီးတီး",
-        "Dagon Star United": "ဒဂုံ", "Hantharwady United": "ဟံသာဝတီ", "Ayeyawady United": "ဧရာဝတီ",
-        "Myawady": "မြဝတီ", "Yadanarbon": "ရတနာပုံ", "Sagaing United": "စစ်ကိုင်း",
-        "Thitsar Arman": "သစ္စာအားမာန်", "I.S.P.E": "ISPE အိုင်အက်စ်ပီအီး", "Chinland": "ချင်း"
+        "Yangon United": "ရန်ကုန် ယူနိုက်တက်", "Shan United": "ရှမ်း ယူနိုက်တက်", "Yangon Royals": "ရန်ကုန် စီးတီး ရန်ကုန် ရိုင်ယယ်",
+        "Yangon City": "ရန်ကုန် စီးတီး", "Dagon Star United": "ဒဂုံ", "Hantharwady United": "ဟံသာဝတီ", "Ayeyawady United": "ဧရာဝတီ",
+        "Myawady FC": "မြဝတီ", "Myawady": "မြဝတီ", "Yadanarbon": "ရတနာပုံ", "Mahar Sagaing United": "စစ်ကိုင်း မဟာ",
+        "Sagaing United": "စစ်ကိုင်း", "Thitsar Arman FC": "သစ္စာအားမာန်", "Thitsar Arman": "သစ္စာအားမာန်",
+        "ISPE FC": "ISPE အိုင်အက်စ်ပီအီး", "I.S.P.E": "ISPE အိုင်အက်စ်ပီအီး", "Chinland FC": "ချင်း", "Chinland": "ချင်း"
       };
     </script>
     <script>
