@@ -336,13 +336,13 @@
     <script>
       "use strict";
       /* =========================================================
-         Data snapshot — collected 1 Dec 2026, Yangon time
+         Data snapshot — collected 2 Dec 2026, Yangon time
          Sources are listed in the footer of the page.
          Kickoff times are stored as ISO strings; the page renders
          them in Yangon time (Asia/Yangon).
          hs/as = home/away score; null = not played yet.
          ========================================================= */
-      var AS_OF_ISO = "2026-12-01T07:07:00+06:30";
+      var AS_OF_ISO = "2026-12-02T07:07:00+06:30";
 
       var LEAGUES = [
         {
@@ -369,6 +369,7 @@
             { ko: "2026-12-05T15:30:00+06:30", home: "Myawady FC", away: "Ayeyawady United", hs: null, as: null },
             { ko: "2026-12-05T16:00:00+06:30", home: "Mahar Sagaing United", away: "Hantharwady United", hs: null, as: null },
             { ko: "2026-12-06T15:30:00+06:30", home: "Yangon United", away: "Thitsar Arman FC", hs: null, as: null },
+            { ko: "2026-12-06T16:00:00+06:30", home: "Yadanarbon", away: "Shan United", hs: null, as: null },
             { ko: "2026-12-07T15:30:00+06:30", home: "Yangon Royals", away: "ISPE FC", hs: null, as: null },
             { ko: "2026-12-07T15:30:00+06:30", home: "Dagon Star United", away: "Chinland FC", hs: null, as: null }
           ],
@@ -381,26 +382,24 @@
             ["ISPE FC", 7, 3, 1, 3, 15, 16, 10],
             ["Hantharwady United", 7, 3, 1, 3, 6, 9, 10],
             ["Mahar Sagaing United", 8, 3, 1, 4, 12, 18, 10],
-            ["Ayeyawady United", 8, 2, 0, 6, 8, 30, 6],
+            ["Ayeyawady United", 7, 2, 0, 5, 8, 25, 6],
             ["Thitsar Arman FC", 8, 1, 2, 5, 15, 19, 5],
             ["Chinland FC", 8, 1, 1, 6, 12, 17, 4],
             ["Myawady FC", 8, 0, 1, 7, 6, 23, 1]
           ],
           scorers: [
-            ["Thiha Zaw", "Dagon Star United", 6],
-            ["Anane Philips", "Chinland FC", 5],
-            ["Yar Zar Aung", "Mahar Sagaing United", 4],
-            ["Edson Junior", "Shan United", 4],
-            ["Shine Wunna Aung", "Thitsar Arman FC", 4],
-            ["Than Paing", "Yangon United", 4],
+            ["Philip Anane", "Chinland FC", 6],
+            ["Than Paing", "Yangon United", 5],
+            ["Moe Swe Aung", "Yadanarbon", 4],
+            ["Ye Yint Aung", "Shan United", 4],
+            ["Shine Wanna Aung", "Thitsar Arman FC", 4],
             ["Maung Maung Lwin", "Yangon United", 4],
-            ["Patrick", "Dagon Star United", 3],
-            ["Yan Kyaw Htwe", "Dagon Star United", 3],
-            ["Khaing Ye Win", "ISPE FC", 3],
-            ["Saw Myo Zaw", "Thitsar Arman FC", 3],
             ["Vitinho", "Yadanarbon", 3],
-            ["Win Naing Tun", "Yangon Royals", 3]
-          ]
+            ["Ye Aung", "Sagaing United", 3],
+            ["Patrick Gilles", "Dagon Star United", 3],
+            ["Thiha Zaw", "Dagon Star United", 3]
+          ],
+          scorersNote: "as of 30 Nov 2026 (Goaloo)"
         },
         {
           id: "epl",
@@ -419,7 +418,7 @@
             { ko: "2026-11-29T20:35:00+06:30", home: "Sunderland", away: "Tottenham Hotspur", hs: 0, as: 2 },
             { ko: "2026-11-29T20:35:00+06:30", home: "Brighton & Hove Albion", away: "Newcastle United", hs: 0, as: 1 },
             { ko: "2026-11-29T23:00:00+06:30", home: "Arsenal", away: "Manchester City", hs: 2, as: 2 },
-            { ko: "2026-12-02T02:30:00+06:30", home: "Coventry City", away: "Ipswich Town", hs: null, as: null },
+            { ko: "2026-12-02T02:30:00+06:30", home: "Coventry City", away: "Ipswich Town", hs: 2, as: 0 },
             { ko: "2026-12-03T02:00:00+06:30", home: "Chelsea", away: "Crystal Palace", hs: null, as: null },
             { ko: "2026-12-03T02:00:00+06:30", home: "Hull City", away: "Nottingham Forest", hs: null, as: null },
             { ko: "2026-12-03T02:00:00+06:30", home: "Liverpool", away: "Sunderland", hs: null, as: null },
@@ -427,8 +426,18 @@
             { ko: "2026-12-03T02:45:00+06:30", home: "Aston Villa", away: "Everton", hs: null, as: null },
             { ko: "2026-12-03T02:45:00+06:30", home: "Bournemouth", away: "Brighton & Hove Albion", hs: null, as: null },
             { ko: "2026-12-03T02:45:00+06:30", home: "Brentford", away: "Arsenal", hs: null, as: null },
-            { ko: "2026-12-03T02:00:00+06:30", home: "Newcastle United", away: "Manchester United", hs: null, as: null },
-            { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: null, as: null }
+            { ko: "2026-12-03T02:45:00+06:30", home: "Newcastle United", away: "Manchester United", hs: null, as: null },
+            { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: null, as: null },
+            { ko: "2026-12-05T19:00:00+06:30", home: "Chelsea", away: "Liverpool", hs: null, as: null },
+            { ko: "2026-12-05T21:30:00+06:30", home: "Aston Villa", away: "Crystal Palace", hs: null, as: null },
+            { ko: "2026-12-05T21:30:00+06:30", home: "Bournemouth", away: "Hull City", hs: null, as: null },
+            { ko: "2026-12-05T21:30:00+06:30", home: "Leeds United", away: "Ipswich Town", hs: null, as: null },
+            { ko: "2026-12-05T21:30:00+06:30", home: "Manchester United", away: "Coventry City", hs: null, as: null },
+            { ko: "2026-12-06T00:00:00+06:30", home: "Nottingham Forest", away: "Brighton & Hove Albion", hs: null, as: null },
+            { ko: "2026-12-06T02:30:00+06:30", home: "Brentford", away: "Manchester City", hs: null, as: null },
+            { ko: "2026-12-06T20:30:00+06:30", home: "Everton", away: "Fulham", hs: null, as: null },
+            { ko: "2026-12-06T20:30:00+06:30", home: "Newcastle United", away: "Sunderland", hs: null, as: null },
+            { ko: "2026-12-06T23:00:00+06:30", home: "Tottenham Hotspur", away: "Arsenal", hs: null, as: null }
           ],
           table: [
             ["Arsenal", 12, 9, 2, 1, 19, 9, 29],
@@ -444,9 +453,9 @@
             ["Chelsea", 12, 5, 1, 6, 22, 23, 16],
             ["Newcastle United", 12, 4, 4, 4, 16, 18, 16],
             ["Aston Villa", 12, 3, 6, 3, 16, 19, 15],
+            ["Coventry City", 13, 5, 0, 8, 15, 24, 15],
             ["Nottingham Forest", 12, 3, 3, 6, 12, 17, 12],
-            ["Ipswich Town", 12, 3, 3, 6, 17, 24, 12],
-            ["Coventry City", 12, 4, 0, 8, 13, 24, 12],
+            ["Ipswich Town", 13, 3, 3, 7, 17, 26, 12],
             ["Fulham", 12, 2, 5, 5, 12, 15, 11],
             ["Sunderland", 12, 2, 3, 7, 8, 19, 9],
             ["Manchester United", 12, 1, 5, 6, 14, 27, 8],
@@ -605,7 +614,8 @@
             ["Alphadjo Cisse", "AC Milan", 6],
             ["Francesco Pio Esposito", "Inter", 6],
             ["Milutin Osmajić", "Genoa", 6],
-            ["Tijjani Noslin", "Lazio", 6]
+            ["Tijjani Noslin", "Lazio", 6],
+            ["Adrien Rabiot", "AC Milan", 6]
           ]
         },
         {
