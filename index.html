@@ -229,6 +229,31 @@
       .score.win { color: var(--la, var(--accent-strong)); }
       .venue { color: var(--muted); font-size: .85rem; margin-top: 4px; }
 
+      /* ---------- Match details (expandable) ---------- */
+      .detail-btn {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 9px;
+        background: color-mix(in srgb, var(--la, var(--accent)) 10%, var(--card));
+        color: var(--la, var(--accent-strong));
+        border: 1px solid color-mix(in srgb, var(--la, var(--accent)) 35%, var(--line));
+        border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .88rem; cursor: pointer;
+      }
+      .detail-btn .chev { width: 15px; height: 15px; flex: none; transition: transform .2s ease; }
+      .detail-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .detail-btn .chev { transition: none; } }
+      .match-detail { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+      .match-detail[hidden] { display: none; }
+      .detail-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .92rem; padding: 2px 0; }
+      .detail-label { color: var(--muted); font-weight: 600; white-space: nowrap; }
+      .detail-score { font-weight: 800; font-variant-numeric: tabular-nums; }
+      .goal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin-top: 6px; }
+      .goal { display: flex; gap: 8px; align-items: baseline; font-size: .93rem; padding: 2px 0; }
+      .goal-col.away .goal { flex-direction: row-reverse; text-align: right; }
+      .g-min { font-weight: 800; color: var(--la, var(--accent-strong)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .g-tag { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+      .no-goals { color: var(--muted); font-size: .92rem; margin: 6px 0 2px; }
+      .venue-row { margin-top: 6px; }
+      .venue-row span:last-child { text-align: right; }
+
       /* ---------- Sub tabs ---------- */
       .subtabs { display: flex; gap: 6px; padding: 12px 14px 0; flex-wrap: wrap; }
       .subtab {
@@ -719,6 +744,95 @@
         }
       ];
 
+      /* =========================================================
+         Per-match details for finished matches — half-time score,
+         goal scorers with minutes, and stadium.
+         Collected 2 Dec 2026 from PitchLab, Stadiro, official club
+         and league sites, and match reports.
+         Key: leagueId|home|away (names exactly as in LEAGUES).
+         Goal entry: [scorer, minute] — add "p" for a penalty,
+         "o" for an own goal. v = stadium (omitted when unverified).
+         ========================================================= */
+      var DETAILS = {
+        /* ----- Myanmar National League ----- */
+        "mnl|Mahar Sagaing United|Myawady FC": { ht: [1, 1], hg: [["Nay Lin Soe", "36"], ["Yar Zar Aung", "71"]], ag: [["Thiha Aung", "23"]], v: "Thuwunna Stadium, Yangon" },
+        "mnl|Yangon United|ISPE FC": { ht: [3, 2], hg: [["A. Korvah", "16"], ["T. Paing", "19"], ["Thein Zaw Win", "31"], ["Zaw Kaung Khant", "48", "o"]], ag: [["Poh Ci Yan", "25"], ["Win Khaing Ye", "35"], ["M. S. Aung", "52"]], v: "Yangon United Sports Complex" },
+        "mnl|Dagon Star United|Yadanarbon": { ht: [3, 0], hg: [["K. Moukailou", "7"], ["Htwe Yan Kyaw", "35"], ["A. Thiha", "37"]], ag: [["Thu Rain Tun", "90+2"]], v: "Thuwunna Stadium, Yangon" },
+        "mnl|Chinland FC|Ayeyawady United": { ht: [2, 2], hg: [["Philip Anane", "19"], ["Van Hming Chuanga", "28"]], ag: [["Thu Ya Min Thant", "13"], ["Mg Top", "25"], ["Thaw Zin Ko", "56"]], v: "Bogyoke Aung San Stadium" },
+        "mnl|Yangon Royals|Hantharwady United": { ht: [2, 0], hg: [["Myat Kaung Khant", "18"], ["Gilmar Pitimbu", "45"]], ag: [] },
+        "mnl|Shan United|Thitsar Arman FC": { ht: [3, 2], hg: [["Aung Ye Yint", "7"], ["Aung Ye Yint", "24"], ["Edson", "28", "p"], ["M. Sekyi", "47"]], ag: [["N. W. Tun", "18"], ["Zaw Saw Myo", "32"], ["Aung Shine Wanna", "70"]], v: "Taunggyi Stadium, Taunggyi" },
+        "mnl|Yangon United|Myawady FC": { ht: [1, 0], hg: [["Win Hein Phyo", "8"], ["M. M. Lwin", "79", "p"], ["Htet Thar Yar Win", "87"]], ag: [], v: "Yangon United Sports Complex" },
+        "mnl|Shan United|Mahar Sagaing United": { ht: [1, 0], hg: [["R. Nanitelamio", "18"], ["Edson", "61"], ["Aung Ye Yint", "64"], ["Edson", "88"]], ag: [], v: "Taunggyi Stadium" },
+        "mnl|Ayeyawady United|Yangon Royals": { ht: [0, 2], hg: [], ag: [["Hein Khun Kyaw Zin", "5"], ["P. H. Gomes Ananias", "19"], ["N. T. Win", "55", "p"], ["Mann Aung Kaung", "78"], ["Aung Than Toe", "90+2"]], v: "Pathein Stadium, Pathein" },
+        "mnl|Hantharwady United|Myawady FC": { ht: [0, 0], hg: [["Hein Htet Aung", "71"], ["Than Kyaw Htay", "74"]], ag: [["Soe Thet Maung", "90"]], v: "Grand Royal Stadium, Bago" },
+        "mnl|ISPE FC|Chinland FC": { ht: [1, 1], hg: [["Saw Sae Kapaw Say", "33"], ["Maung Win Pyae", "74"]], ag: [["P. Anane", "23"]], v: "Kyite Ka San Football Stadium" },
+        "mnl|Dagon Star United|Yangon United": { ht: [0, 2], hg: [], ag: [["Khant Aung Myo", "3"], ["M. Djidjiwa", "34"], ["M. M. Lwin", "48"], ["A. Saito", "90+6"]], v: "Thuwunna Stadium, Yangon" },
+        "mnl|Thitsar Arman FC|Yadanarbon": { ht: [0, 1], hg: [["Aung Shine Wanna", "56"], ["Oo Min Maw", "81", "p"]], ag: [["A. K. Aye", "37"], ["M. S. Aung", "47"], ["M. S. Aung", "53"], ["Neto", "76"]], v: "Yangon United Sports Complex, Yangon" },
+        /* ----- Premier League ----- */
+        "epl|Nottingham Forest|Chelsea": { ht: [1, 0], hg: [["Igor Jesus", "5"], ["Morgan Gibbs-White", "51", "p"], ["Morgan Gibbs-White", "72"]], ag: [["Emanuel Emegha", "54"], ["Emanuel Emegha", "89"]], v: "City Ground" },
+        "epl|Leeds United|Coventry City": { ht: [2, 0], hg: [["Dominic Calvert-Lewin", "40"], ["Sean Longstaff", "45"], ["Sean Longstaff", "66"]], ag: [], v: "Elland Road" },
+        "epl|Manchester United|Brentford": { ht: [0, 2], hg: [], ag: [["Callum Wilson", "19"], ["Callum Wilson", "32"], ["Kristoffer Ajer", "82"], ["Kevin Schade", "90+1"]], v: "Old Trafford" },
+        "epl|Ipswich Town|Aston Villa": { ht: [1, 2], hg: [["Emersonn", "18"], ["Leif Davis", "56"]], ag: [["Alysson", "16"], ["Joao Gomes", "26"]], v: "Portman Road" },
+        "epl|Everton|Liverpool": { ht: [1, 1], hg: [["Jeremie Frimpong", "25", "o"]], ag: [["Dominik Szoboszlai", "5"]], v: "Hill Dickinson Stadium" },
+        "epl|Crystal Palace|Hull City": { ht: [0, 1], hg: [["Jorgen Strand Larsen", "90"], ["Adam Wharton", "90+5"]], ag: [["Oliver McBurnie", "38"], ["Sorba Thomas", "48"], ["Regan Slater", "80"]], v: "Selhurst Park" },
+        "epl|Fulham|Bournemouth": { ht: [1, 1], hg: [["Rodrigo Muniz", "28", "p"]], ag: [["Marcus Tavernier", "21"], ["Justin Kluivert", "62"]], v: "Craven Cottage" },
+        "epl|Sunderland|Tottenham Hotspur": { ht: [0, 1], hg: [], ag: [["James Maddison", "35"], ["James Maddison", "70"]], v: "Stadium of Light" },
+        "epl|Brighton & Hove Albion|Newcastle United": { ht: [0, 1], hg: [], ag: [["Harvey Barnes", "8", "p"]], v: "American Express Stadium" },
+        "epl|Arsenal|Manchester City": { ht: [1, 1], hg: [["Kai Havertz", "40"], ["Jurrien Timber", "82"]], ag: [["Erling Haaland", "34"], ["Enzo Fernandez", "48"]], v: "Emirates Stadium" },
+        "epl|Coventry City|Ipswich Town": { ht: [1, 0], hg: [["Brandon Thomas-Asante", "42"], ["Brandon Thomas-Asante", "88"]], ag: [], v: "Coventry Building Society Arena" },
+        /* ----- La Liga ----- */
+        "laliga|Athletic Club|Espanyol": { ht: [0, 0], hg: [], ag: [["Roberto Fernández", "66"]], v: "San Mamés" },
+        "laliga|Alavés|Deportivo La Coruña": { ht: [1, 1], hg: [["Ángel Pérez", "2"], ["Lucas Boyé", "62"], ["Denis Suárez", "90"]], ag: [["Nahuel Tenaglia", "41", "o"]], v: "Mendizorroza" },
+        "laliga|Rayo Vallecano|Valencia": { ht: [0, 1], hg: [], ag: [["José Copete", "41"]], v: "Estadio de Vallecas" },
+        "laliga|Sevilla|Real Betis": { ht: [0, 0], hg: [["Kike Salas", "90+1"]], ag: [["Antony", "50"]], v: "Ramón Sánchez-Pizjuán" },
+        "laliga|Real Madrid|Celta Vigo": { ht: [0, 1], hg: [["Jude Bellingham", "66"], ["Carlos Espí", "85"]], ag: [["Pablo Durán", "6"]], v: "Santiago Bernabéu" },
+        "laliga|Barcelona|Villarreal": { ht: [0, 2], hg: [["Gerard Martín", "57"], ["Fermín López", "61"], ["Pau Navarro", "67", "o"]], ag: [["Tajon Buchanan", "5"], ["Tani Oluwaseyi", "7"]], v: "Spotify Camp Nou" },
+        "laliga|Racing Santander|Real Sociedad": { ht: [2, 1], hg: [["Yassir Zabiri", "6"], ["Yassir Zabiri", "8"], ["Sergio Canales", "68", "p"]], ag: [["Mikel Oyarzabal", "45+1"], ["Gonçalo Guedes", "60"]], v: "El Sardinero" },
+        "laliga|Osasuna|Málaga": { ht: [1, 0], hg: [["Ante Budimir", "20"]], ag: [], v: "El Sadar, Pamplona" },
+        "laliga|Getafe|Atlético Madrid": { ht: [0, 2], hg: [], ag: [["Álex Baena", "10"], ["Johnny Cardoso", "30"], ["Alejandro Grimaldo", "90+2", "p"]], v: "Estadio Coliseum, Getafe" },
+        "laliga|Levante|Elche": { ht: [0, 0], hg: [["Daniel Requena", "88"]], ag: [["Roy Revivo", "62"]], v: "Ciutat de València" },
+        "laliga|Levante|Racing Santander": { ht: [1, 0], hg: [["Iván Romero", "42"]], ag: [["Pablo García", "66"], ["Yassir Zabiri", "81"], ["Pablo García", "90+5"]], v: "Ciutat de València" },
+        "laliga|Real Betis|Rayo Vallecano": { ht: [0, 0], hg: [], ag: [["Jorge de Frutos", "72"]], v: "Estadio La Cartuja, Sevilla" },
+        "laliga|Málaga|Athletic Club": { ht: [1, 4], hg: [["Jens Cajuste", "36"], ["Adrián Niño", "49"], ["Adrián Niño", "82"]], ag: [["Oihan Sancet", "27"], ["Álex Berenguer", "34"], ["Nico Williams", "38"], ["Hugo Rincón", "44"]], v: "La Rosaleda" },
+        "laliga|Elche|Atlético Madrid": { ht: [1, 3], hg: [["Martim Neto", "26"], ["Buba Sangaré", "48"]], ag: [["Alejandro Grimaldo", "5", "p"], ["Lee Kang-in", "7"], ["Julián Álvarez", "41"]], v: "Estadio Martínez Valero" },
+        "laliga|Real Madrid|Alavés": { ht: [0, 1], hg: [["Kylian Mbappé", "69"]], ag: [["Toni Martínez", "22"], ["Ángel Pérez", "61"]], v: "Santiago Bernabéu" },
+        "laliga|Valencia|Osasuna": { ht: [0, 0], hg: [["Hugo Duro", "74"]], ag: [["Rubén García", "63"]], v: "Mestalla" },
+        "laliga|Deportivo La Coruña|Barcelona": { ht: [1, 2], hg: [["Pierre-Emerick Aubameyang", "9"]], ag: [["Lamine Yamal", "2"], ["Dani Olmo", "20"], ["Raphinha", "50"], ["Raphinha", "83"], ["Raphinha", "90+1"]], v: "Riazor" },
+        "laliga|Celta Vigo|Villarreal": { ht: [1, 1], hg: [["Ferran Jutglà", "30"]], ag: [["Georges Mikautadze", "3", "p"], ["Georges Mikautadze", "54"]], v: "Balaídos" },
+        "laliga|Real Sociedad|Sevilla": { ht: [0, 2], hg: [["Luka Sučić", "49"], ["Dani Díaz", "90"]], ag: [["Félix Correia", "2"], ["Rubén Vargas", "37"], ["Youssouf Fofana", "84"], ["Isaac Romero", "90+6"]], v: "Reale Arena" },
+        "laliga|Espanyol|Getafe": { ht: [0, 0], hg: [], ag: [], v: "RCDE Stadium" },
+        /* ----- Serie A ----- */
+        "seriea|Venezia|Bologna": { ht: [0, 0], hg: [], ag: [], v: "Stadio Pierluigi Penzo" },
+        "seriea|Frosinone|Parma": { ht: [0, 0], hg: [["Tomáš Bobček", "55"], ["Tomáš Bobček", "61"], ["Tomáš Bobček", "79"]], ag: [], v: "Stadio Benito Stirpe" },
+        "seriea|Torino|Lazio": { ht: [0, 2], hg: [["Che Adams", "62"]], ag: [["Oliver Provstgaard", "42"], ["Gustav Isaksen", "44"]], v: "Stadio Olimpico Grande Torino" },
+        "seriea|Inter|Genoa": { ht: [3, 0], hg: [["Lautaro Martínez", "29"], ["Marcus Thuram", "40"], ["Petar Sučić", "45+3", "p"], ["Marcus Thuram", "54"]], ag: [], v: "San Siro" },
+        "seriea|Udinese|Fiorentina": { ht: [1, 0], hg: [["Sandi Lovrić", "8"]], ag: [], v: "Bluenergy Stadium" },
+        "seriea|Sassuolo|Napoli": { ht: [0, 0], hg: [], ag: [], v: "MAPEI Stadium" },
+        "seriea|AS Roma|Monza": { ht: [3, 0], hg: [["Donyell Malen", "12"], ["Matías Soulé", "24"], ["Matías Soulé", "36"], ["Santiago Castro", "90+1"]], ag: [], v: "Stadio Olimpico" },
+        "seriea|Como|Juventus": { ht: [1, 0], hg: [["Nico Paz", "45+1"], ["Anastasios Douvikas", "63"], ["Anastasios Douvikas", "80"]], ag: [], v: "Stadio Giuseppe Sinigaglia" },
+        "seriea|Lecce|Atalanta": { ht: [1, 2], hg: [["Medon Berisha", "8"]], ag: [["Eljif Elmas", "5"], ["Nikola Krstović", "6"]], v: "Via del Mare" },
+        "seriea|Cagliari|AC Milan": { ht: [0, 1], hg: [], ag: [["Adrien Rabiot", "8"]], v: "Unipol Domus" },
+        /* ----- Champions League ----- */
+        "ucl|Bodø/Glimt|LASK Linz": { ht: [0, 0], hg: [["Melayro Bogarde", "90+2", "o"]], ag: [], v: "Aspmyra Stadion" },
+        "ucl|Galatasaray|Aston Villa": { ht: [0, 0], hg: [["Deniz Gül", "77"]], ag: [], v: "RAMS Park" },
+        "ucl|Arsenal|Borussia Dortmund": { ht: [1, 0], hg: [["Viktor Gyökeres", "10"]], ag: [["Maximilian Beier", "55"]], v: "Emirates Stadium" },
+        "ucl|Como|AEK Athens": { ht: [0, 0], hg: [["Luis Milla", "57"]], ag: [], v: "Stadio Giuseppe Sinigaglia" },
+        "ucl|Feyenoord|FC Porto": { ht: [0, 1], hg: [], ag: [["Oussama Targhalline", "2", "o"]], v: "De Kuip" },
+        "ucl|Manchester City|Napoli": { ht: [0, 0], hg: [["Ayyoub Bouaddi", "67"], ["Rayan Cherki", "86"]], ag: [["Rasmus Højlund", "55"], ["Noa Lang", "76"]], v: "Etihad Stadium" },
+        "ucl|RB Leipzig|Lens": { ht: [2, 0], hg: [["David Raum", "6"], ["Antonio Nusa", "9"], ["Antonio Nusa", "90+4"]], ag: [["Matthieu Udol", "58"]], v: "Red Bull Arena" },
+        "ucl|Real Madrid|PSV Eindhoven": { ht: [0, 1], hg: [["Federico Valverde", "50"], ["Jude Bellingham", "60"], ["Kylian Mbappé", "64"], ["Kylian Mbappé", "84"], ["Vinícius Júnior", "87"]], ag: [["Ivan Perišić", "32", "p"]], v: "Santiago Bernabéu" },
+        "ucl|Slovan Bratislava|Real Betis": { ht: [0, 1], hg: [], ag: [["Cucho Hernández", "43"], ["Cucho Hernández", "57"]], v: "Tehelné pole" },
+        "ucl|Sabah FA|Barcelona": { ht: [0, 1], hg: [["Joy-Lance Mickels", "63"]], ag: [["Anthony Gordon", "31"], ["Anthony Gordon", "51"], ["Karim Adeyemi", "55"], ["Gabriel Jesus", "60"]], v: "Baku Olympic Stadium" },
+        "ucl|Slavia Praha|Villarreal": { ht: [0, 0], hg: [], ag: [["Tajon Buchanan", "62"]], v: "Fortuna Arena" },
+        "ucl|Atlético Madrid|Viking": { ht: [2, 0], hg: [["Alexander Sørloth", "19"], ["Julián Álvarez", "24"]], ag: [], v: "Metropolitano" },
+        "ucl|Club Brugge|Liverpool": { ht: [0, 1], hg: [], ag: [["Alexander Isak", "13"], ["Florian Wirtz", "79"], ["Alexander Isak", "82"]], v: "Jan Breydel Stadium" },
+        "ucl|Inter|VfB Stuttgart": { ht: [0, 0], hg: [["Petar Sučić", "57", "p"], ["Lautaro Martínez", "74"]], ag: [], v: "San Siro" },
+        "ucl|Lille|Bayern München": { ht: [0, 1], hg: [["Ayase Ueda", "62"], ["Aleksandar Pavlović", "66", "o"]], ag: [["Dayot Upamecano", "15"]], v: "Stade Pierre-Mauroy" },
+        "ucl|Paris Saint-Germain|AS Roma": { ht: [1, 1], hg: [["Illia Zabarnyi", "31"], ["Ousmane Dembélé", "62", "p"]], ag: [["Mario Hermoso", "5"], ["Donyell Malen", "78", "p"]], v: "Parc des Princes" },
+        "ucl|Shakhtar Donetsk|Fenerbahçe": { ht: [0, 0], hg: [], ag: [["Vedat Muriqi", "56"]], v: "Stamford Bridge, London" },
+        "ucl|Sporting CP|Manchester United": { ht: [1, 0], hg: [["Luis Suárez", "33", "p"], ["Luis Suárez", "80"]], ag: [["Bruno Fernandes", "48", "p"], ["Bruno Fernandes", "50", "p"]], v: "Estádio José Alvalade" }
+      };
+
       /* Burmese names for team search */
       var ALIASES = {
         "Arsenal": "အာဆင်နယ်", "Liverpool": "လီဗာပူး", "Manchester City": "မန်စီးတီး မန်ချက်စတာစီးတီး",
@@ -771,23 +885,55 @@
       var selLeague = "all";        /* 'all' | league id */
       var searching = false;
       var leagueTab = {};           /* leagueId -> 'matches'|'table'|'scorers' */
+      var openDetails = {};         /* match key -> detail panel open? */
       var searchQuery = "";
 
       function leagueById(id) { for (var i = 0; i < LEAGUES.length; i++) if (LEAGUES[i].id === id) return LEAGUES[i]; return null; }
       function isFT(m) { return m.hs !== null && m.hs !== undefined; }
 
       /* ---------- match rendering ---------- */
-      function matchHTML(m) {
+      function goalHTML(g) {
+        var tag = g[2] === "p" ? ' <span class="g-tag">(ပင်နယ်တီ)</span>'
+          : g[2] === "o" ? ' <span class="g-tag">(ကိုယ့်ဂိုး)</span>' : "";
+        return '<div class="goal"><span class="g-min">' + esc(g[1]) + '′</span>' +
+          '<span class="g-name">' + esc(g[0]) + tag + '</span></div>';
+      }
+      function detailHTML(d) {
+        var h = '<div class="detail-row"><span class="detail-label">ပထမပိုင်း ရလဒ် (HT)</span>' +
+          '<span class="detail-score">' + d.ht[0] + " – " + d.ht[1] + '</span></div>';
+        if (d.hg.length || d.ag.length) {
+          h += '<div class="goal-cols"><div class="goal-col">' + d.hg.map(goalHTML).join("") + '</div>' +
+            '<div class="goal-col away">' + d.ag.map(goalHTML).join("") + '</div></div>';
+        } else {
+          h += '<p class="no-goals">ဒီပွဲမှာ ဂိုး မရှိခဲ့ပါ။</p>';
+        }
+        if (d.v) h += '<div class="detail-row venue-row"><span class="detail-label">ကွင်း</span><span>' + esc(d.v) + '</span></div>';
+        return h;
+      }
+      function matchHTML(m, leagueId) {
         var ft = isFT(m);
         var meta = dateLabel(m.ko, false) + (m.noTime ? "" : " · " + timeLabel(m.ko));
         var status = ft ? '<span class="status ft">ပွဲပြီး</span>' : '<span class="status up">ကစားရန်ရှိသည်</span>';
         var hWin = ft && m.hs > m.as, aWin = ft && m.as > m.hs;
         var hs = ft ? m.hs : "–", as = ft ? m.as : "–";
+        var extra = "";
+        if (ft && leagueId) {
+          var key = leagueId + "|" + m.home + "|" + m.away;
+          var d = DETAILS[key];
+          if (d) {
+            var open = !!openDetails[key];
+            extra = '<button type="button" class="detail-btn" data-key="' + esc(key) + '" aria-expanded="' + open + '">' +
+              '<span>ပွဲအသေးစိတ်</span>' +
+              '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+              '<div class="match-detail"' + (open ? "" : " hidden") + '>' + detailHTML(d) + '</div>';
+          }
+        }
         return '<div class="match">' +
           '<div class="match-meta"><span>' + meta + '</span>' + status + '</div>' +
           '<div class="team-row"><span class="team-name' + (hWin ? " winner" : "") + '">' + esc(m.home) + '</span><span class="score' + (ft ? "" : " none") + (hWin ? " win" : "") + '">' + hs + '</span></div>' +
           '<div class="team-row"><span class="team-name' + (aWin ? " winner" : "") + '">' + esc(m.away) + '</span><span class="score' + (ft ? "" : " none") + (aWin ? " win" : "") + '">' + as + '</span></div>' +
           (m.venue ? '<div class="venue">' + esc(m.venue) + '</div>' : "") +
+          extra +
           '</div>';
       }
       function leagueCardHead(league) {
@@ -795,7 +941,7 @@
       }
       function matchGroup(league, label, list) {
         if (!list.length) return "";
-        return '<div class="section-label">' + label + '</div>' + list.map(matchHTML).join("");
+        return '<div class="section-label">' + label + '</div>' + list.map(function (m) { return matchHTML(m, league.id); }).join("");
       }
 
       /* ---------- today view ---------- */
@@ -807,7 +953,7 @@
           var todays = lg.matches.filter(function (m) { return dateKey(m.ko) === tk; });
           if (todays.length) {
             anyToday = true;
-            html += '<section class="league-card" data-league="' + lg.id + '">' + leagueCardHead(lg) + todays.map(matchHTML).join("") + '</section>';
+            html += '<section class="league-card" data-league="' + lg.id + '">' + leagueCardHead(lg) + todays.map(function (m) { return matchHTML(m, lg.id); }).join("") + '</section>';
           }
         });
         if (!anyToday) {
@@ -876,7 +1022,7 @@
             var dm = league.matches.filter(function (m) { return dateKey(m.ko) === selDay; })
               .sort(function (a, b) { return new Date(a.ko) - new Date(b.ko); });
             html += '<div class="section-label">' + dateLabel(isoFromKey(selDay), false) + ' · ပွဲစဉ်များ</div>';
-            html += dm.length ? dm.map(matchHTML).join("")
+            html += dm.length ? dm.map(function (m) { return matchHTML(m, league.id); }).join("")
               : '<p class="empty-note">ဒီနေ့မှာ ဒီလိဂ်ရဲ့ ပွဲစဉ် မရှိပါ။ နေ့ကို “အားလုံး” လို့ ပြန်ရွေးရင် ပွဲစဉ်အားလုံး မြင်ရပါမယ်။</p>';
           } else {
             var up = league.matches.filter(function (m) { return !isFT(m); }).sort(function (a, b) { return new Date(a.ko) - new Date(b.ko); });
@@ -913,7 +1059,7 @@
               html += '<div class="scorer-row"><span class="scorer-main"><span class="scorer-name">' + esc(x.r[0]) + '</span><br />' +
                 '<span class="scorer-team">အမှတ်ပေးဇယား အဆင့် ' + myNum(x.pos) + ' · အမှတ် ' + myNum(x.r[7]) + '</span></span></div>';
             });
-            html += ms.map(matchHTML).join("") + '</section>';
+            html += ms.map(function (m) { return matchHTML(m, lg.id); }).join("") + '</section>';
           }
         });
         if (!found) {
@@ -991,7 +1137,7 @@
             .sort(function (a, b) { return new Date(a.ko) - new Date(b.ko); });
           if (ms.length) {
             any = true;
-            html += '<section class="league-card" data-league="' + lg.id + '">' + leagueCardHead(lg) + ms.map(matchHTML).join("") + '</section>';
+            html += '<section class="league-card" data-league="' + lg.id + '">' + leagueCardHead(lg) + ms.map(function (m) { return matchHTML(m, lg.id); }).join("") + '</section>';
           }
         });
         if (!any) {
@@ -1023,6 +1169,7 @@
           '<li>La Liga — <a href="https://uniquescores.com/football/league/laliga/" target="_blank" rel="noopener">UniqueScores</a></li>' +
           '<li>Serie A — <a href="https://pinlivescore.com/serie-a-standings/" target="_blank" rel="noopener">PinLiveScore</a></li>' +
           '<li>Champions League — <a href="https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-a/" target="_blank" rel="noopener">UEFA.com</a> · <a href="https://uniquescores.com/football/league/champions-league/" target="_blank" rel="noopener">UniqueScores</a></li>' +
+          '<li>ပွဲအသေးစိတ် (ဂိုးသွင်းသူများ၊ ပထမပိုင်း ရလဒ်၊ ကွင်း) — PitchLab · Stadiro · အသင်းနှင့် လိဂ် တရားဝင် site များ</li>' +
           '</ul>' +
           '<p>နောက်ခံဓာတ်ပုံများ — <a href="https://hondusports.com/video-liverpool-derrota-city-conquista-community-shield" target="_blank" rel="noopener">Hondusports</a> · <a href="https://www.thelivefootballapp.com/7604/newcastle-resurgence-title-contention/" target="_blank" rel="noopener">The Live Football App</a> · <a href="https://spherasports.com/gloria-para-los-spurs-en-san-mames/" target="_blank" rel="noopener">Sphera Sports</a> · <a href="https://keepthescore.com/blog/posts/soccer-scoring/" target="_blank" rel="noopener">Keep The Score</a></p>';
       }
@@ -1064,6 +1211,16 @@
       }
 
       /* ---------- events ---------- */
+      document.getElementById("content").addEventListener("click", function (e) {
+        var btn = e.target.closest(".detail-btn");
+        if (!btn) return;
+        var key = btn.getAttribute("data-key");
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        openDetails[key] = open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var panel = btn.parentElement.querySelector(".match-detail");
+        if (panel) panel.hidden = !open;
+      });
       document.getElementById("dayChips").addEventListener("click", function (e) {
         var btn = e.target.closest("[data-day]");
         if (!btn) return;
