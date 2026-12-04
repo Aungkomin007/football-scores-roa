@@ -430,13 +430,13 @@
     <script>
       "use strict";
       /* =========================================================
-         Data snapshot — collected 3 Dec 2026, Yangon time
+         Data snapshot — collected 4 Dec 2026, Yangon time
          Sources are listed in the footer of the page.
          Kickoff times are stored as ISO strings; the page renders
          them in Yangon time (Asia/Yangon).
          hs/as = home/away score; null = not played yet.
          ========================================================= */
-      var AS_OF_ISO = "2026-12-03T07:07:00+06:30";
+      var AS_OF_ISO = "2026-12-04T07:07:00+06:30";
 
       var LEAGUES = [
         {
@@ -446,22 +446,22 @@
           code: "MNL",
           zones: { top: 0, playoff: 0, bottom: 2 },
           matches: [
-            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Mahar Sagaing United", away: "Myawady FC", hs: 2, as: 1 },
+            { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Sagaing United", away: "Myawady FC", hs: 2, as: 1 },
             { ko: "2026-11-21T12:00:00+06:30", noTime: true, home: "Yangon United", away: "ISPE FC", hs: 4, as: 3 },
             { ko: "2026-11-22T12:00:00+06:30", noTime: true, home: "Dagon Star United", away: "Yadanarbon", hs: 3, as: 1 },
             { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Chinland FC", away: "Ayeyawady United", hs: 2, as: 3 },
             { ko: "2026-11-23T12:00:00+06:30", noTime: true, home: "Yangon Royals", away: "Hantharwady United", hs: 2, as: 0 },
             { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Shan United", away: "Thitsar Arman FC", hs: 4, as: 3 },
             { ko: "2026-11-25T12:00:00+06:30", noTime: true, home: "Yangon United", away: "Myawady FC", hs: 3, as: 0 },
-            { ko: "2026-11-28T15:30:00+06:30", home: "Shan United", away: "Mahar Sagaing United", hs: 4, as: 0, venue: "Taunggyi" },
+            { ko: "2026-11-28T15:30:00+06:30", home: "Shan United", away: "Sagaing United", hs: 4, as: 0, venue: "Taunggyi" },
             { ko: "2026-11-28T15:30:00+06:30", home: "Ayeyawady United", away: "Yangon Royals", hs: 0, as: 5 },
             { ko: "2026-11-29T15:30:00+06:30", home: "Hantharwady United", away: "Myawady FC", hs: 2, as: 1, venue: "Bago" },
             { ko: "2026-11-29T15:30:00+06:30", home: "ISPE FC", away: "Chinland FC", hs: 2, as: 1, venue: "Yangon" },
             { ko: "2026-11-29T16:00:00+06:30", home: "Dagon Star United", away: "Yangon United", hs: 0, as: 4, venue: "Yangon" },
             { ko: "2026-11-30T15:30:00+06:30", home: "Thitsar Arman FC", away: "Yadanarbon", hs: 2, as: 4, venue: "Yangon" },
-            { ko: "2026-12-03T15:30:00+06:30", home: "ISPE FC", away: "Shan United", hs: null, as: null },
+            { ko: "2026-12-03T15:30:00+06:30", home: "ISPE FC", away: "Shan United", hs: 3, as: 6 },
             { ko: "2026-12-05T15:30:00+06:30", home: "Myawady FC", away: "Ayeyawady United", hs: null, as: null },
-            { ko: "2026-12-05T16:00:00+06:30", home: "Mahar Sagaing United", away: "Hantharwady United", hs: null, as: null },
+            { ko: "2026-12-05T16:00:00+06:30", home: "Sagaing United", away: "Hantharwady United", hs: null, as: null },
             { ko: "2026-12-06T15:30:00+06:30", home: "Yangon United", away: "Thitsar Arman FC", hs: null, as: null },
             { ko: "2026-12-06T16:00:00+06:30", home: "Yadanarbon", away: "Shan United", hs: null, as: null },
             { ko: "2026-12-07T15:30:00+06:30", home: "Yangon Royals", away: "ISPE FC", hs: null, as: null },
@@ -469,13 +469,13 @@
           ],
           table: [
             ["Yangon Royals", 8, 6, 2, 0, 19, 6, 20],
+            ["Shan United", 7, 6, 1, 0, 23, 8, 19],
             ["Yangon United", 7, 6, 0, 1, 23, 7, 18],
-            ["Shan United", 6, 5, 1, 0, 17, 5, 16],
             ["Dagon Star United", 8, 5, 1, 2, 17, 10, 16],
             ["Yadanarbon", 8, 4, 1, 3, 15, 10, 13],
-            ["ISPE FC", 7, 3, 1, 3, 15, 16, 10],
             ["Hantharwady United", 7, 3, 1, 3, 6, 9, 10],
-            ["Mahar Sagaing United", 8, 3, 1, 4, 12, 18, 10],
+            ["ISPE FC", 8, 3, 1, 4, 18, 22, 10],
+            ["Sagaing United", 8, 3, 1, 4, 12, 18, 10],
             ["Ayeyawady United", 7, 2, 0, 5, 8, 25, 6],
             ["Thitsar Arman FC", 8, 1, 2, 5, 15, 19, 5],
             ["Chinland FC", 8, 1, 1, 6, 12, 17, 4],
@@ -484,19 +484,16 @@
           scorers: [
             ["Philip Anane", "Chinland FC", 6],
             ["Than Paing", "Yangon United", 5],
+            ["Edson", "Shan United", 5],
             ["Ye Yint Aung", "Shan United", 4],
             ["Shine Wanna Aung", "Thitsar Arman FC", 4],
             ["Moe Swe Aung", "Yadanarbon", 4],
             ["Maung Maung Lwin", "Yangon United", 4],
+            ["Khaing Ye Win", "ISPE FC", 4],
             ["Patrick Gilles", "Dagon Star United", 3],
-            ["Thiha Zaw", "Dagon Star United", 3],
-            ["Saw Sae Ka Paw Say", "ISPE FC", 3],
-            ["Khaing Ye Win", "ISPE FC", 3],
-            ["Vitinho", "Yadanarbon", 3],
-            ["Ye Aung", "Sagaing United", 3],
-            ["Edson", "Shan United", 3]
+            ["Thiha Zaw", "Dagon Star United", 3]
           ],
-          scorersNote: "as of 30 Nov 2026 (Goaloo)"
+          scorersNote: "as of 3 Dec 2026"
         },
         {
           id: "epl",
@@ -524,7 +521,7 @@
             { ko: "2026-12-03T02:45:00+06:30", home: "Bournemouth", away: "Brighton & Hove Albion", hs: 0, as: 0 },
             { ko: "2026-12-03T02:45:00+06:30", home: "Brentford", away: "Arsenal", hs: 1, as: 1 },
             { ko: "2026-12-03T02:45:00+06:30", home: "Newcastle United", away: "Manchester United", hs: 2, as: 1 },
-            { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: null, as: null, venue: "Tottenham Hotspur Stadium" },
+            { ko: "2026-12-04T02:30:00+06:30", home: "Tottenham Hotspur", away: "Fulham", hs: 1, as: 1, venue: "Tottenham Hotspur Stadium" },
             { ko: "2026-12-05T19:00:00+06:30", home: "Chelsea", away: "Liverpool", hs: null, as: null },
             { ko: "2026-12-05T21:30:00+06:30", home: "Aston Villa", away: "Crystal Palace", hs: null, as: null },
             { ko: "2026-12-05T21:30:00+06:30", home: "Bournemouth", away: "Hull City", hs: null, as: null },
@@ -544,16 +541,16 @@
             ["Bournemouth", 13, 6, 4, 3, 20, 15, 22],
             ["Brentford", 13, 5, 6, 2, 25, 12, 21],
             ["Leeds United", 13, 5, 5, 3, 17, 11, 20],
+            ["Tottenham Hotspur", 13, 5, 4, 4, 15, 12, 19],
             ["Chelsea", 13, 6, 1, 6, 24, 24, 19],
             ["Newcastle United", 13, 5, 4, 4, 18, 19, 19],
             ["Hull City", 13, 4, 6, 3, 17, 14, 18],
-            ["Tottenham Hotspur", 12, 5, 3, 4, 14, 11, 18],
             ["Aston Villa", 13, 4, 6, 3, 18, 20, 18],
             ["Everton", 13, 4, 5, 4, 14, 17, 17],
             ["Coventry City", 13, 5, 0, 8, 15, 24, 15],
             ["Nottingham Forest", 13, 3, 4, 6, 13, 18, 13],
+            ["Fulham", 13, 2, 6, 5, 13, 16, 12],
             ["Ipswich Town", 13, 3, 3, 7, 17, 26, 12],
-            ["Fulham", 12, 2, 5, 5, 12, 15, 11],
             ["Sunderland", 13, 2, 3, 8, 9, 21, 9],
             ["Manchester United", 13, 1, 5, 7, 15, 29, 8],
             ["Crystal Palace", 13, 2, 1, 10, 15, 32, 7]
@@ -820,7 +817,7 @@
       /* =========================================================
          Per-match details for finished matches — half-time score,
          goal scorers with minutes, and stadium.
-         Collected 3 Dec 2026 from PitchLab, Stadiro, official club
+         Collected 4 Dec 2026 from PitchLab, Stadiro, official club
          and league sites, and match reports.
          Key: leagueId|home|away (names exactly as in LEAGUES).
          Goal entry: [scorer, minute] — add "p" for a penalty,
@@ -828,19 +825,20 @@
          ========================================================= */
       var DETAILS = {
         /* ----- Myanmar National League ----- */
-        "mnl|Mahar Sagaing United|Myawady FC": { ht: [1, 1], hg: [["Nay Lin Soe", "36"], ["Yar Zar Aung", "71"]], ag: [["Thiha Aung", "23"]], v: "Thuwunna Stadium, Yangon" },
+        "mnl|Sagaing United|Myawady FC": { ht: [1, 1], hg: [["Nay Lin Soe", "36"], ["Yar Zar Aung", "71"]], ag: [["Thiha Aung", "23"]], v: "Thuwunna Stadium, Yangon" },
         "mnl|Yangon United|ISPE FC": { ht: [3, 2], hg: [["A. Korvah", "16"], ["T. Paing", "19"], ["Thein Zaw Win", "31"], ["Zaw Kaung Khant", "48", "o"]], ag: [["Poh Ci Yan", "25"], ["Win Khaing Ye", "35"], ["M. S. Aung", "52"]], v: "Yangon United Sports Complex" },
         "mnl|Dagon Star United|Yadanarbon": { ht: [3, 0], hg: [["K. Moukailou", "7"], ["Htwe Yan Kyaw", "35"], ["A. Thiha", "37"]], ag: [["Thu Rain Tun", "90+2"]], v: "Thuwunna Stadium, Yangon" },
         "mnl|Chinland FC|Ayeyawady United": { ht: [2, 2], hg: [["Philip Anane", "19"], ["Van Hming Chuanga", "28"]], ag: [["Thu Ya Min Thant", "13"], ["Mg Top", "25"], ["Thaw Zin Ko", "56"]], v: "Bogyoke Aung San Stadium" },
         "mnl|Yangon Royals|Hantharwady United": { ht: [2, 0], hg: [["Myat Kaung Khant", "18"], ["Gilmar Pitimbu", "45"]], ag: [] },
         "mnl|Shan United|Thitsar Arman FC": { ht: [3, 2], hg: [["Aung Ye Yint", "7"], ["Aung Ye Yint", "24"], ["Edson", "28", "p"], ["M. Sekyi", "47"]], ag: [["N. W. Tun", "18"], ["Zaw Saw Myo", "32"], ["Aung Shine Wanna", "70"]], v: "Taunggyi Stadium, Taunggyi" },
         "mnl|Yangon United|Myawady FC": { ht: [1, 0], hg: [["Win Hein Phyo", "8"], ["M. M. Lwin", "79", "p"], ["Htet Thar Yar Win", "87"]], ag: [], v: "Yangon United Sports Complex" },
-        "mnl|Shan United|Mahar Sagaing United": { ht: [1, 0], hg: [["R. Nanitelamio", "18"], ["Edson", "61"], ["Aung Ye Yint", "64"], ["Edson", "88"]], ag: [], v: "Taunggyi Stadium" },
+        "mnl|Shan United|Sagaing United": { ht: [1, 0], hg: [["R. Nanitelamio", "18"], ["Edson", "61"], ["Aung Ye Yint", "64"], ["Edson", "88"]], ag: [], v: "Taunggyi Stadium" },
         "mnl|Ayeyawady United|Yangon Royals": { ht: [0, 2], hg: [], ag: [["Hein Khun Kyaw Zin", "5"], ["P. H. Gomes Ananias", "19"], ["N. T. Win", "55", "p"], ["Mann Aung Kaung", "78"], ["Aung Than Toe", "90+2"]], v: "Pathein Stadium, Pathein" },
         "mnl|Hantharwady United|Myawady FC": { ht: [0, 0], hg: [["Hein Htet Aung", "71"], ["Than Kyaw Htay", "74"]], ag: [["Soe Thet Maung", "90"]], v: "Grand Royal Stadium, Bago" },
         "mnl|ISPE FC|Chinland FC": { ht: [1, 1], hg: [["Saw Sae Kapaw Say", "33"], ["Maung Win Pyae", "74"]], ag: [["P. Anane", "23"]], v: "Kyite Ka San Football Stadium" },
         "mnl|Dagon Star United|Yangon United": { ht: [0, 2], hg: [], ag: [["Khant Aung Myo", "3"], ["M. Djidjiwa", "34"], ["M. M. Lwin", "48"], ["A. Saito", "90+6"]], v: "Thuwunna Stadium, Yangon" },
         "mnl|Thitsar Arman FC|Yadanarbon": { ht: [0, 1], hg: [["Aung Shine Wanna", "56"], ["Oo Min Maw", "81", "p"]], ag: [["A. K. Aye", "37"], ["M. S. Aung", "47"], ["M. S. Aung", "53"], ["Neto", "76"]], v: "Yangon United Sports Complex, Yangon" },
+        "mnl|ISPE FC|Shan United": { ht: [0, 5], hg: [["Ci Yan Poh", "47"], ["Mar Tee No", "59"], ["Khaing Ye Win", "72", "p"]], ag: [["Damian Puentes", "5"], ["Edson Jr", "14"], ["Damian Puentes", "32"], ["Kyaw Min Oo", "35"], ["Phyo Pyae Sone", "40"], ["Edson Jr", "46"]] },
         /* ----- Premier League ----- */
         "epl|Nottingham Forest|Chelsea": { ht: [1, 0], hg: [["Igor Jesus", "5"], ["Morgan Gibbs-White", "51", "p"], ["Morgan Gibbs-White", "72"]], ag: [["Emanuel Emegha", "54"], ["Emanuel Emegha", "89"]], v: "City Ground" },
         "epl|Leeds United|Coventry City": { ht: [2, 0], hg: [["Dominic Calvert-Lewin", "40"], ["Sean Longstaff", "45"], ["Sean Longstaff", "66"]], ag: [], v: "Elland Road" },
@@ -861,6 +859,7 @@
         "epl|Aston Villa|Everton": { ht: [0, 1], hg: [["João Gomes", "60"], ["Brian Madjo", "75"]], ag: [["Jake O'Brien", "7"]], v: "Villa Park" },
         "epl|Brentford|Arsenal": { ht: [0, 1], hg: [["Dango Ouattara", "88"]], ag: [["Eberechi Eze", "29"]], v: "Gtech Community Stadium" },
         "epl|Newcastle United|Manchester United": { ht: [1, 0], hg: [["Harvey Barnes", "30"], ["Harvey Barnes", "85"]], ag: [["Luke Shaw", "88"]], v: "St James' Park" },
+        "epl|Tottenham Hotspur|Fulham": { ht: [0, 1], hg: [["Lucas Bergvall", "60"]], ag: [["Rodrigo Muniz", "21"]], v: "Tottenham Hotspur Stadium" },
         /* ----- La Liga ----- */
         "laliga|Athletic Club|Espanyol": { ht: [0, 0], hg: [], ag: [["Roberto Fernández", "66"]], v: "San Mamés" },
         "laliga|Alavés|Deportivo La Coruña": { ht: [1, 1], hg: [["Ángel Pérez", "2"], ["Lucas Boyé", "62"], ["Denis Suárez", "90"]], ag: [["Nahuel Tenaglia", "41", "o"]], v: "Mendizorroza" },
@@ -883,7 +882,7 @@
         "laliga|Real Sociedad|Sevilla": { ht: [0, 2], hg: [["Luka Sučić", "49"], ["Dani Díaz", "90"]], ag: [["Félix Correia", "2"], ["Rubén Vargas", "37"], ["Youssouf Fofana", "84"], ["Isaac Romero", "90+6"]], v: "Reale Arena" },
         "laliga|Espanyol|Getafe": { ht: [0, 0], hg: [], ag: [], v: "RCDE Stadium" },
         "laliga|Real Sociedad|Real Madrid": { ht: [0, 0], hg: [], ag: [["Eduardo Camavinga", "51"], ["Antonio Rüdiger", "65"], ["Arda Güler", "71"], ["Vinícius Júnior", "76"]], v: "Reale Arena, San Sebastián" },
-        "laliga|Barcelona|Atlético Madrid": { ht: [1, 0], hg: [["Raphinha", "27", "p"], ["Lamine Yamal", "50"]], ag: [["Jonathan David", "87"]], v: "Spotify Camp Nou, Barcelona" },
+        "laliga|Barcelona|Atlético Madrid": { ht: [1, 0], hg: [["Raphinha", "27", "p"], ["Lamine Yamal", "50"]], ag: [["Jonathan David", "88"]], v: "Spotify Camp Nou, Barcelona" },
         /* ----- Serie A ----- */
         "seriea|Venezia|Bologna": { ht: [0, 0], hg: [], ag: [], v: "Stadio Pierluigi Penzo" },
         "seriea|Frosinone|Parma": { ht: [0, 0], hg: [["Tomáš Bobček", "55"], ["Tomáš Bobček", "61"], ["Tomáš Bobček", "79"]], ag: [], v: "Stadio Benito Stirpe" },
@@ -929,7 +928,7 @@
         "Paris Saint-Germain": "PSG ပီအက်စ်ဂျီ ပါရီ", "Bayern München": "ဘေယန် မြူးနစ်", "Borussia Dortmund": "ဒေါ့မန်",
         "Yangon United": "ရန်ကုန် ယူနိုက်တက်", "Shan United": "ရှမ်း ယူနိုက်တက်", "Yangon Royals": "ရန်ကုန် စီးတီး ရန်ကုန် ရိုင်ယယ်",
         "Yangon City": "ရန်ကုန် စီးတီး", "Dagon Star United": "ဒဂုံ", "Hantharwady United": "ဟံသာဝတီ", "Ayeyawady United": "ဧရာဝတီ",
-        "Myawady FC": "မြဝတီ", "Myawady": "မြဝတီ", "Yadanarbon": "ရတနာပုံ", "Mahar Sagaing United": "စစ်ကိုင်း မဟာ",
+        "Myawady FC": "မြဝတီ", "Myawady": "မြဝတီ", "Yadanarbon": "ရတနာပုံ",
         "Sagaing United": "စစ်ကိုင်း", "Thitsar Arman FC": "သစ္စာအားမာန်", "Thitsar Arman": "သစ္စာအားမာန်",
         "ISPE FC": "ISPE အိုင်အက်စ်ပီအီး", "I.S.P.E": "ISPE အိုင်အက်စ်ပီအီး", "Chinland FC": "ချင်း", "Chinland": "ချင်း"
       };
